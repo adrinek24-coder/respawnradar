@@ -21,7 +21,7 @@ import feedparser
 import httpx
 from google import genai
 from google.genai import types
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
+from pydantic import BaseModel, Field, StringConstraints, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTS = ROOT / "web/src/content/posts"
@@ -85,13 +85,11 @@ Answer = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, m
 
 
 class FAQ(BaseModel):
-    model_config = ConfigDict(extra="forbid")
     q: ShortText
     a: Answer
 
 
 class Article(BaseModel):
-    model_config = ConfigDict(extra="forbid")
     title: ShortText
     description: Answer
     tags: list[ShortText] = Field(min_length=1, max_length=8)
@@ -101,7 +99,6 @@ class Article(BaseModel):
 
 
 class Edition(BaseModel):
-    model_config = ConfigDict(extra="forbid")
     category: Literal["game", "hardware", "deals"]
     de: Article
     en: Article
@@ -218,7 +215,7 @@ def select_balanced(topics: list[Topic], limit: int) -> list[Topic]:
 def fetch_topics() -> list[Topic]:
     topics: dict[str, Topic] = {}
     working_feeds = 0
-    headers = {"User-Agent": "RespawnPingBot/3.1 (gaming guide aggregator; +https://respawnping.com)"}
+    headers = {"User-Agent": "RespawnPingBot/3.2 (gaming guide aggregator; +https://respawnping.com)"}
     with httpx.Client(timeout=15, follow_redirects=True, max_redirects=5) as client:
         for source, url, needs_gaming_filter in FEEDS:
             try:
