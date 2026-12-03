@@ -7,6 +7,7 @@ import html
 import json
 import logging
 import os
+import random
 import re
 import tempfile
 import time
@@ -21,12 +22,16 @@ import feedparser
 import httpx
 from google import genai
 from google.genai import types
+from google.genai.errors import APIError, ClientError, ServerError
 from pydantic import BaseModel, Field, StringConstraints, ValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTS = ROOT / "web/src/content/posts"
 STATE = ROOT / "data/published_trends.json"
 LANGUAGES = ("de", "en", "pl")
+
+DEFAULT_MODEL = "gemini-3.8-flash"
+FALLBACK_MODELS = ("gemini-3.5-flash-lite", "gemini-3-flash-preview")
 
 # (Nazwa źródła, URL RSS, czy wymaga filtra GAMING)
 FEEDS = (
@@ -215,7 +220,7 @@ def select_balanced(topics: list[Topic], limit: int) -> list[Topic]:
 def fetch_topics() -> list[Topic]:
     topics: dict[str, Topic] = {}
     working_feeds = 0
-    headers = {"User-Agent": "RespawnPingBot/3.2 (gaming guide aggregator; +https://respawnping.com)"}
+    headers = {"User-Agent": "RespawnPingBot/3.3 (gaming guide aggregator; +https://respawnping.com)"}
     with httpx.Client(timeout=15, follow_redirects=True, max_redirects=5) as client:
         for source, url, needs_gaming_filter in FEEDS:
             try:
@@ -281,7 +286,23 @@ def fetch_topics() -> list[Topic]:
     return list(topics.values())
 
 
-def generate(client: genai.Client, model: str, topic: Topic) -> Edition:
+def _build_model_chain(primary_model: str) -> list[str]:
+    clean_primary = primary_model.strip() or DEFAULT_MODEL
+    chain = [clean_primary]
+    for fallback in FALLBACK_MODELS:
+        if fallback not in chain:
+            chain.append(fallback)
+    return chain
+
+
+def _is_retryable_api_error(exc: APIError) -> bool:
+    code = getattr(exc, "code", None)
+    if isinstance(exc, ServerError):
+        return True
+    return code in (429, 500, 502, 503, 504)
+
+
+def generate(client: genai.Client, primary_model: str, topic: Topic) -> Edition:
     payload = {
         "title": topic.title,
         "source": topic.source,
@@ -325,29 +346,63 @@ def generate(client: genai.Client, model: str, topic: Topic) -> Edition:
         response_schema=Edition,
         max_output_tokens=24000,
     )
-    max_attempts = 3
-    for attempt in range(1, max_attempts + 1):
-        try:
-            response = client.models.generate_content(
-                model=model,
-                contents=json.dumps(payload, ensure_ascii=False),
-                config=config,
-            )
-            return Edition.model_validate_json(response.text or "")
-        except (genai.errors.ServerError, ValidationError) as exc:
-            if attempt == max_attempts:
+    models = _build_model_chain(primary_model)
+    max_attempts_per_model = 3
+    last_exc: Exception | None = None
+
+    for model_idx, model_name in enumerate(models):
+        for attempt in range(1, max_attempts_per_model + 1):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=json.dumps(payload, ensure_ascii=False),
+                    config=config,
+                )
+                return Edition.model_validate_json(response.text or "")
+            except ValidationError as exc:
+                last_exc = exc
+                if attempt == max_attempts_per_model:
+                    logging.warning("Schema validation failed on %s for %s; trying next model if available", model_name, topic.slug)
+                    break
+                wait_seconds = attempt * 4
+                logging.warning(
+                    "Validation issue for %s on %s (attempt %d/%d); retrying in %ds",
+                    topic.slug,
+                    model_name,
+                    attempt,
+                    max_attempts_per_model,
+                    wait_seconds,
+                )
+                time.sleep(wait_seconds)
+            except APIError as exc:
+                last_exc = exc
+                err_label = getattr(exc, "code", None) or type(exc).__name__
+                if _is_retryable_api_error(exc) and attempt < max_attempts_per_model:
+                    wait_seconds = attempt * 8 + random.uniform(0.5, 2.5)
+                    logging.warning(
+                        "Transient API issue (%s) for %s on %s (attempt %d/%d); retrying in %.1fs",
+                        err_label,
+                        topic.slug,
+                        model_name,
+                        attempt,
+                        max_attempts_per_model,
+                        wait_seconds,
+                    )
+                    time.sleep(wait_seconds)
+                    continue
+                if model_idx + 1 < len(models) and (err_label == 404 or _is_retryable_api_error(exc)):
+                    logging.warning(
+                        "Model %s failed (%s) for %s; falling back to %s",
+                        model_name,
+                        err_label,
+                        topic.slug,
+                        models[model_idx + 1],
+                    )
+                    break
                 raise
-            wait_seconds = attempt * 4
-            err_label = getattr(exc, "code", None) or type(exc).__name__
-            logging.warning(
-                "Transient generation/validation issue for %s (%s) on attempt %d/%d; retrying in %ds",
-                topic.slug,
-                err_label,
-                attempt,
-                max_attempts,
-                wait_seconds,
-            )
-            time.sleep(wait_seconds)
+
+    if last_exc is not None:
+        raise last_exc
     raise RuntimeError("Unreachable retry state")
 
 
@@ -455,7 +510,7 @@ def run(client: genai.Client, model: str, limit: int) -> None:
         for topic in candidates:
             try:
                 filename = publish_topic(client, model, topic)
-            except (genai.errors.APIError, ValidationError, ValueError) as exc:
+            except (APIError, ClientError, ValidationError, ValueError) as exc:
                 logging.error("Could not publish %s (%s): %s", topic.slug, type(exc).__name__, exc)
                 failures += 1
                 continue
@@ -496,7 +551,7 @@ def main() -> None:
     if not key:
         parser.error("GEMINI_API_KEY is required to generate articles")
     with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000)) as client:
-        run(client, os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"), limit)
+        run(client, os.environ.get("GEMINI_MODEL", DEFAULT_MODEL), limit)
 
 
 if __name__ == "__main__":
