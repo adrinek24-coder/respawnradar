@@ -211,7 +211,7 @@ def select_balanced(topics: list[Topic], limit: int) -> list[Topic]:
 def fetch_topics() -> list[Topic]:
     topics: dict[str, Topic] = {}
     working_feeds = 0
-    headers = {"User-Agent": "RespawnPingBot/2.8 (gaming guide aggregator; +https://respawnping.com)"}
+    headers = {"User-Agent": "RespawnPingBot/2.9 (gaming guide aggregator; +https://respawnping.com)"}
     with httpx.Client(timeout=15, follow_redirects=True, max_redirects=5) as client:
         for source, url, needs_gaming_filter in FEEDS:
             try:
@@ -487,7 +487,7 @@ def main() -> None:
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         parser.error("GEMINI_API_KEY is required to generate articles")
-    with genai.Client(vertexai=True, api_key=key, http_options=types.HttpOptions(timeout=180000, api_version="v1")) as client:
+    with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000)) as client:
         run(client, os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), limit)
 
 
