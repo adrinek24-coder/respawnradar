@@ -211,7 +211,7 @@ def select_balanced(topics: list[Topic], limit: int) -> list[Topic]:
 def fetch_topics() -> list[Topic]:
     topics: dict[str, Topic] = {}
     working_feeds = 0
-    headers = {"User-Agent": "RespawnPingBot/2.9 (gaming guide aggregator; +https://respawnping.com)"}
+    headers = {"User-Agent": "RespawnPingBot/3.0 (gaming guide aggregator; +https://respawnping.com)"}
     with httpx.Client(timeout=15, follow_redirects=True, max_redirects=5) as client:
         for source, url, needs_gaming_filter in FEEDS:
             try:
@@ -315,7 +315,6 @@ def generate(client: genai.Client, model: str, topic: Topic) -> Edition:
         response_mime_type="application/json",
         response_schema=Edition,
         max_output_tokens=24000,
-        thinking_config=types.ThinkingConfig(thinking_budget=0) if model == "gemini-2.5-flash" else None,
     )
     max_attempts = 3
     for attempt in range(1, max_attempts + 1):
@@ -429,67 +428,4 @@ def load_state() -> dict:
             match = re.fullmatch(r"\d{4}-\d{2}-\d{2}-(.+)\.md", md_file.name)
             if match:
                 slug = match.group(1)
-                recovered.setdefault(slug, {"file": md_file.name})
-    return recovered
-
-
-def run(client: genai.Client, model: str, limit: int) -> None:
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    lock = os.open(STATE.parent, os.O_RDONLY)
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        published = load_state()
-        save_state(published)
-        unpublished = [topic for topic in fetch_topics() if topic.slug not in published]
-        candidates = select_balanced(unpublished, limit)
-        failures = 0
-        published_now = 0
-        for topic in candidates:
-            try:
-                filename = publish_topic(client, model, topic)
-            except (genai.errors.APIError, ValidationError, ValueError) as exc:
-                logging.error("Could not publish %s (%s): %s", topic.slug, type(exc).__name__, exc)
-                failures += 1
-                continue
-            published[topic.slug] = {
-                "file": filename,
-                "source": topic.source,
-                "url": topic.url,
-                "image": topic.image,
-                "videoId": topic.video_id,
-            }
-            save_state(published)
-            published_now += 1
-            logging.info("Published %s (image=%s, video=%s)", filename, bool(topic.image), bool(topic.video_id))
-        if failures and published_now == 0:
-            raise RuntimeError(f"{failures} topic(s) could not be published")
-        if not candidates:
-            logging.info("No unpublished topics found")
-    finally:
-        os.close(lock)
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--feeds-only", action="store_true", help="Check feeds without publishing or calling Gemini")
-    args = parser.parse_args()
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    if args.feeds_only:
-        for topic in select_balanced(fetch_topics(), 20):
-            print(
-                f"[vid={bool(topic.video_id)} gta6={topic.is_gta6} guide={topic.is_guide} img={bool(topic.image)}] "
-                f"{topic.source}: {topic.title}"
-            )
-        return
-    limit = int(os.environ.get("MAX_POSTS_PER_RUN", "2"))
-    if limit < 1:
-        parser.error("MAX_POSTS_PER_RUN must be a positive integer")
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key:
-        parser.error("GEMINI_API_KEY is required to generate articles")
-    with genai.Client(api_key=key, http_options=types.HttpOptions(timeout=180000)) as client:
-        run(client, os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"), limit)
-
-
-if __name__ == "__main__":
-    main()
+                recovered.setdefault(slug, {"file":
