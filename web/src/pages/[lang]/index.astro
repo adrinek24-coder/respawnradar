@@ -2,17 +2,17 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { languages, text } from '../../i18n';
+import { languages, text, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
   return languages.map(lang => ({ params: { lang } }));
 }
 
-const { lang } = Astro.params;
+const lang = Astro.params.lang as Lang;
 const t = text[lang];
 const posts = (await getCollection('posts', ({ data }) => data.lang === lang))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
-const alternates = { de: '/de/', en: '/en/', pl: '/pl/' };
+const alternates: Record<Lang, string> = { de: '/de/', en: '/en/', pl: '/pl/' };
 
 const getThumb = (data: { image?: string; videoId?: string }) =>
   data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/maxresdefault.jpg` : data.image;
@@ -53,6 +53,7 @@ const catBadge = {
             onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
             onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
             alt={heroMain.data.title}
+            fetchpriority="high"
             class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
@@ -221,20 +222,27 @@ const catBadge = {
   </section>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.post-card');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        buttons.forEach(b => {
-          b.className = 'filter-btn cursor-pointer border-b-2 border-transparent px-2 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-white';
-        });
-        btn.className = 'filter-btn cursor-pointer border-b-2 border-lime-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-white';
-        cards.forEach(card => {
-          const cat = card.getAttribute('data-category');
-          (card as HTMLElement).style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+    function initCategoryFilters() {
+      const buttons = document.querySelectorAll<HTMLElement>('.filter-btn');
+      const cards = document.querySelectorAll<HTMLElement>('.post-card');
+      buttons.forEach(btn => {
+        if (btn.dataset.bound === '1') return;
+        btn.dataset.bound = '1';
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          document.querySelectorAll<HTMLElement>('.filter-btn').forEach(b => {
+            b.className = 'filter-btn cursor-pointer border-b-2 border-transparent px-2 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-white';
+          });
+          btn.className = 'filter-btn cursor-pointer border-b-2 border-lime-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-white';
+          cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            card.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
+          });
         });
       });
-    });
+    }
+
+    initCategoryFilters();
+    document.addEventListener('astro:page-load', initCategoryFilters);
   </script>
 </Base>
