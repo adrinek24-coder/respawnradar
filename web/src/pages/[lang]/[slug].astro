@@ -21,6 +21,7 @@ export async function getStaticPaths() {
   ];
 }
 
+const siteUrl = Astro.site || new URL('https://respawnping.com');
 const lang = Astro.params.lang as Lang;
 const t = text[lang];
 const { post, page } = Astro.props;
@@ -33,9 +34,16 @@ const coverImage = data?.videoId
   ? `https://i.ytimg.com/vi/${data.videoId}/hqdefault.jpg`
   : data?.image;
 
+const allPosts = data ? await getCollection('posts') : [];
+const allLangPosts = data
+  ? allPosts
+      .filter(entry => entry.data.lang === lang)
+      .sort((a, b) => +b.data.pubDate - +a.data.pubDate)
+  : [];
+
 const alternates = data
   ? Object.fromEntries(
-      (await getCollection('posts'))
+      allPosts
         .filter(entry => entry.id.endsWith(`/${slug}`))
         .map(entry => [entry.data.lang, `/${entry.id}/`])
     )
@@ -45,13 +53,56 @@ const alternates = data
         .map(code => [code, `/${code}/${slug}/`])
     );
 
-const url = new URL(Astro.url.pathname, Astro.site).href;
+const relatedPosts = data && post
+  ? allLangPosts
+      .filter(entry => entry.id !== post.id)
+      .map(entry => {
+        const sharedTags = entry.data.tags.filter(tag =>
+          data.tags.some(myTag => myTag.toLowerCase() === tag.toLowerCase())
+        ).length;
+        const sameCategory = entry.data.category === data.category ? 1 : 0;
+        return { post: entry, score: sharedTags * 3 + sameCategory };
+      })
+      .sort((a, b) => b.score - a.score || +b.post.data.pubDate - +a.post.data.pubDate)
+      .slice(0, 3)
+      .map(item => item.post)
+  : [];
+
+const url = new URL(Astro.url.pathname, siteUrl).href;
+const homeUrl = new URL(`/${lang}/`, siteUrl).href;
 const readTime = post?.body ? Math.max(1, Math.ceil(post.body.split(/\s+/).length / 200)) : 3;
 
 const ui = {
-  de: { back: 'Alle Guides', readMin: 'Min. Lesezeit', video: 'Video-Guide', quickFaq: 'Häufige Fragen', by: 'Von', role: 'Redaktion' },
-  en: { back: 'All Guides', readMin: 'min read', video: 'Video Guide', quickFaq: 'Quick FAQ', by: 'By', role: 'Editor' },
-  pl: { back: 'Wszystkie poradniki', readMin: 'min czytania', video: 'Wideo poradnik', quickFaq: 'Szybkie FAQ', by: 'Autor:', role: 'Redakcja' },
+  de: {
+    back: 'Alle Guides',
+    readMin: 'Min. Lesezeit',
+    video: 'Video-Guide',
+    quickFaq: 'Häufige Fragen',
+    by: 'Von',
+    role: 'Redaktion',
+    related: 'Weitere Guides für dich',
+    home: 'Startseite',
+  },
+  en: {
+    back: 'All Guides',
+    readMin: 'min read',
+    video: 'Video Guide',
+    quickFaq: 'Quick FAQ',
+    by: 'By',
+    role: 'Editor',
+    related: 'More Guides You Might Like',
+    home: 'Home',
+  },
+  pl: {
+    back: 'Wszystkie poradniki',
+    readMin: 'min czytania',
+    video: 'Wideo poradnik',
+    quickFaq: 'Szybkie FAQ',
+    by: 'Autor:',
+    role: 'Redakcja',
+    related: 'Powiązane poradniki',
+    home: 'Strona główna',
+  },
 }[lang];
 
 const categoryColors = {
@@ -69,19 +120,31 @@ const schema = data && {
       description: data.description,
       ...(coverImage ? { image: [coverImage] } : {}),
       datePublished: data.pubDate.toISOString(),
+      dateModified: data.pubDate.toISOString(),
       inLanguage: lang,
       mainEntityOfPage: url,
       author: { '@type': 'Person', name: 'Adrian' },
-      publisher: { '@type': 'Organization', name: 'RespawnPing' },
+      publisher: { '@type': 'Organization', name: 'RespawnPing', url: siteUrl.href },
     },
     {
-      '@type': 'FAQPage',
-      mainEntity: data.faq.map(({ q, a }) => ({
-        '@type': 'Question',
-        name: q,
-        acceptedAnswer: { '@type': 'Answer', text: a },
-      })),
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: ui.home, item: homeUrl },
+        { '@type': 'ListItem', position: 2, name: data.title, item: url },
+      ],
     },
+    ...(data.faq.length > 0
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: data.faq.map(({ q, a }) => ({
+              '@type': 'Question',
+              name: q,
+              acceptedAnswer: { '@type': 'Answer', text: a },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---
@@ -91,11 +154,11 @@ const schema = data && {
   title={`${data?.title ?? page?.title} | RespawnPing`}
   description={data?.description ?? page?.title ?? ''}
   article={!!data}
+  image={coverImage}
   {alternates}
   noindex={!data && !operatorReady}
 >
   {schema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
-  {coverImage && <meta slot="head" property="og:image" content={coverImage} />}
 
   {data && Content ? (
     <article class="mx-auto max-w-4xl">
@@ -144,7 +207,7 @@ const schema = data && {
         {data.tags.length > 0 && (
           <div class="mt-4 flex flex-wrap gap-2">
             {data.tags.map(tag => (
-              <span class="text-xs font-semibold text-zinc-500">#{tag}</span>
+              <span class="rounded bg-zinc-900 px-2 py-0.5 text-xs font-semibold text-zinc-400 ring-1 ring-zinc-800">#{tag}</span>
             ))}
           </div>
         )}
@@ -174,6 +237,7 @@ const schema = data && {
             <img
               src={coverImage}
               alt={data.title}
+              fetchpriority="high"
               class="aspect-video w-full object-cover object-center"
             />
           </figure>
@@ -192,27 +256,67 @@ const schema = data && {
       <AffiliateBox {lang} category={data.category} query={data.affiliateQuery} />
 
       {/* Modern Accordion FAQ */}
-      <section class="mt-10 border-t border-zinc-800 pt-8">
-        <h2 class="mb-5 text-2xl font-black uppercase tracking-tight text-white">{t.faq ?? ui.quickFaq}</h2>
-        <div class="space-y-3">
-          {data.faq.map(({ q, a }, index) => (
-            <details
-              open={index === 0}
-              class="group rounded-xl border border-zinc-800 bg-zinc-900/50 transition-colors open:border-lime-400/50"
-            >
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-bold text-white select-none group-hover:text-lime-400">
-                <span>{q}</span>
-                <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-zinc-800 text-xs font-black text-lime-400 transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <div class="border-t border-zinc-800/70 px-4 pb-4 pt-3 text-sm leading-relaxed text-zinc-300">
-                {a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
+      {data.faq.length > 0 && (
+        <section class="mt-10 border-t border-zinc-800 pt-8">
+          <h2 class="mb-5 text-2xl font-black uppercase tracking-tight text-white">{t.faq ?? ui.quickFaq}</h2>
+          <div class="space-y-3">
+            {data.faq.map(({ q, a }, index) => (
+              <details
+                open={index === 0}
+                class="group rounded-xl border border-zinc-800 bg-zinc-900/50 transition-colors open:border-lime-400/50"
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-bold text-white select-none group-hover:text-lime-400">
+                  <span>{q}</span>
+                  <span class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-zinc-800 text-xs font-black text-lime-400 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <div class="border-t border-zinc-800/70 px-4 pb-4 pt-3 text-sm leading-relaxed text-zinc-300">
+                  {a}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Powiązane poradniki (linkowanie wewnętrzne) */}
+      {relatedPosts.length > 0 && (
+        <section class="mt-12 border-t border-zinc-800 pt-8">
+          <h2 class="mb-5 text-xl font-black uppercase tracking-tight text-white">{ui.related}</h2>
+          <div class="grid gap-4 sm:grid-cols-3">
+            {relatedPosts.map(rel => {
+              const relThumb = rel.data.videoId
+                ? `https://i.ytimg.com/vi/${rel.data.videoId}/hqdefault.jpg`
+                : rel.data.image;
+              return (
+                <article class="group relative flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/50 transition-all hover:border-lime-400/50">
+                  <div class="aspect-video w-full overflow-hidden bg-zinc-950">
+                    {relThumb && (
+                      <img
+                        src={relThumb}
+                        alt={rel.data.title}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
+                  <div class="flex flex-1 flex-col p-4">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-lime-400">
+                      {t[rel.data.category]}
+                    </span>
+                    <h3 class="mt-1.5 text-sm font-bold leading-snug text-white transition-colors group-hover:text-lime-400 line-clamp-2">
+                      <a href={`/${rel.id}/`} class="after:absolute after:inset-0">
+                        {rel.data.title}
+                      </a>
+                    </h3>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       <AdSlot {lang} placement="sticky-mobile" />
     </article>
