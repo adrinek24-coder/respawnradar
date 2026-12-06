@@ -1,26 +1,63 @@
 ---
 import { text, type Lang } from '../i18n';
+
 const { lang, category, query } = Astro.props as {
-  lang: Lang; category: 'game' | 'hardware' | 'deals'; query: string;
+  lang: Lang;
+  category: 'game' | 'hardware' | 'deals';
+  query: string;
 };
+
 const t = text[lang];
-const amazonDE = ['Amazon DE', 'https://www.amazon.de/s', 'k', 'tag', import.meta.env.PUBLIC_AMAZON_DE_TAG];
-const amazonUS = ['Amazon US', 'https://www.amazon.com/s', 'k', 'tag', import.meta.env.PUBLIC_AMAZON_US_TAG];
-const merchants = category === 'hardware' ? (lang === 'en' ? [amazonUS, amazonDE] : [amazonDE, amazonUS]) : [
-  ['Eneba', 'https://www.eneba.com/store', 'text', 'af_id', import.meta.env.PUBLIC_ENEBA_REF],
-  ['G2A', 'https://www.g2a.com/search', 'query', 'adid', import.meta.env.PUBLIC_G2A_REF],
-];
+
+const amazonDE = ['Amazon DE', 'https://www.amazon.de/s', 'k', 'tag', import.meta.env.PUBLIC_AMAZON_DE_TAG] as const;
+const amazonUS = ['Amazon US', 'https://www.amazon.com/s', 'k', 'tag', import.meta.env.PUBLIC_AMAZON_US_TAG] as const;
+const eneba = ['Eneba', 'https://www.eneba.com/store', 'text', 'af_id', import.meta.env.PUBLIC_ENEBA_REF] as const;
+const g2a = ['G2A', 'https://www.g2a.com/search', 'query', 'adid', import.meta.env.PUBLIC_G2A_REF] as const;
+
+const primaryAmazon = lang === 'en' ? amazonUS : amazonDE;
+const secondaryAmazon = lang === 'en' ? amazonDE : amazonUS;
+
+const merchants =
+  category === 'hardware'
+    ? [primaryAmazon, secondaryAmazon]
+    : [eneba, g2a, primaryAmazon];
+
 const links = merchants.map(([label, base, search, referral, value]) => {
   const url = new URL(base);
   url.searchParams.set(search, query);
   if (value) url.searchParams.set(referral, value);
   return { label, url };
 });
+
+const ctaPrefix = {
+  de: 'Preis prüfen:',
+  en: 'Check deals:',
+  pl: 'Sprawdź ceny:',
+}[lang];
 ---
-<aside class="panel my-8">
-  <h2 class="text-xl font-bold">{t.offers}</h2>
-  <p class="mt-2 text-sm text-slate-300">{t.disclosure}</p>
+
+<aside class="my-8 rounded-xl border border-zinc-800 bg-zinc-900/70 p-5 sm:p-6">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-lg font-black uppercase tracking-tight text-white">{t.offers}</h2>
+    <span class="rounded bg-zinc-800 px-2.5 py-1 text-xs font-bold text-lime-400">
+      {ctaPrefix} {query}
+    </span>
+  </div>
+
+  <p class="mt-2 text-xs leading-relaxed text-zinc-400">{t.disclosure}</p>
+
   <div class="mt-4 flex flex-wrap gap-3">
-    {links.map(({label,url}) => <a class="rounded-lg bg-lime-300 px-4 py-2 font-bold text-slate-950 hover:bg-lime-200 hover:text-slate-950" href={url.href} rel="sponsored noopener noreferrer" target="_blank">{label}</a>)}
+    {links.map(({ label, url }) => (
+      <a
+        class="inline-flex items-center gap-1.5 rounded-lg bg-lime-400 px-4 py-2 text-xs font-black uppercase tracking-wider text-black transition-colors hover:bg-lime-300"
+        href={url.href}
+        rel="sponsored noopener noreferrer"
+        target="_blank"
+        aria-label={`${label} - ${query}`}
+      >
+        <span>{label}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    ))}
   </div>
 </aside>
