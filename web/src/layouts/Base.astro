@@ -7,12 +7,31 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
+  article?: boolean;
+  image?: string;
   alternates?: Partial<Record<Lang, string>>;
   noindex?: boolean;
 }
 
-const { lang, title, description, alternates = {}, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site || 'https://respawnping.com').href;
+const {
+  lang,
+  title,
+  description,
+  article = false,
+  image,
+  alternates = {},
+  noindex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site || new URL('https://respawnping.com');
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+
+const resolvedAlternates: Record<Lang, string> = {
+  de: alternates.de || '/de/',
+  en: alternates.en || '/en/',
+  pl: alternates.pl || '/pl/',
+};
+const xDefaultHref = new URL(resolvedAlternates.en, siteUrl).href;
 
 const footerLinks: Record<Lang, { href: string; label: string }[]> = {
   en: [
@@ -50,16 +69,25 @@ const footerLinks: Record<Lang, { href: string; label: string }[]> = {
     <link rel="shortcut icon" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
 
-    {Object.entries(alternates).map(([code, path]) => (
-      <link rel="alternate" hreflang={code} href={new URL(path, Astro.site || 'https://respawnping.com').href} />
+    {languages.map(code => (
+      <link
+        rel="alternate"
+        hreflang={code}
+        href={new URL(resolvedAlternates[code], siteUrl).href}
+      />
     ))}
+    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="RespawnPing" />
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
+    {image && <meta name="twitter:image" content={image} />}
 
+    <slot name="head" />
     <ClientRouter />
   </head>
 
@@ -83,7 +111,7 @@ const footerLinks: Record<Lang, { href: string; label: string }[]> = {
 
         <nav class="flex items-center gap-4 text-xs font-bold uppercase tracking-wider" aria-label="Language">
           {languages.map(code => {
-            const href = alternates[code] || `/${code}/`;
+            const href = resolvedAlternates[code];
             const isActive = code === lang;
             return (
               <a
