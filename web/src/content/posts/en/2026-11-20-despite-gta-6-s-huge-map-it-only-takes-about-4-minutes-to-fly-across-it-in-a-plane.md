@@ -1,6 +1,6 @@
 ---
-title: "GTA 6 Map Flight Time: What PC Gamer's 4-Minute Report Actually Tells Us"
-description: "PC Gamer reports that flying across GTA 6's huge map takes about four minutes by plane. Here is what the headline confirms, what remains unclear, and how to evaluate open-world scale."
+title: "GTA 6 Map Size & Travel Time: How Long to Fly Across Leonida (4 Minutes)"
+description: "How big is the GTA 6 map? Flying across Leonida takes about 4 minutes by plane—see what this reveals about map scale, ground travel time, and Vice City traversal."
 tags: ["GTA 6", "Grand Theft Auto", "Open World", "Gaming News", "Map Size"]
 affiliateQuery: "Grand Theft Auto VI game"
 faq: [{"q": "What is the source of the 4-minute GTA 6 flight time claim?", "a": "The claim comes from a PC Gamer report stating that despite GTA 6's huge map, flying across it in a plane takes only about four minutes."}, {"q": "Does the headline specify which plane or route was measured?", "a": "No. The headline alone does not confirm the aircraft class, top speed, altitude, flight path, or whether the figure reflects final release tuning."}, {"q": "Does a 4-minute flight mean the GTA 6 map will feel small?", "a": "Not necessarily. Air travel follows a straight line and skips roads, traffic, terrain, and neighborhood density, which usually makes open-world maps feel much larger on the ground."}, {"q": "What practical details should players check in future GTA 6 map coverage?", "a": "Look for the exact aircraft or vehicle used, the start and end points of the route, any speed caps, and how long ground traversal takes across busy areas."}]
