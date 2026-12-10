@@ -2,8 +2,8 @@ name: Publish gaming news
 
 on:
   schedule:
-    # 06:30 UTC (07:30 PL), 13:30 UTC (14:30 PL), 20:30 UTC (21:30 PL)
-    - cron: '30 6,13,20 * * *'
+    # 06:17 UTC (07:17 PL), 13:17 UTC (14:17 PL), 20:17 UTC (21:17 PL)
+    - cron: '17 6,13,20 * * *'
   workflow_dispatch:
 
 permissions:
