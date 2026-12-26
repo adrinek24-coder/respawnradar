@@ -1,6 +1,6 @@
 ---
-title: "GTA 6 Stash Bag Money Glitch: How to Get $1M in 5 Minutes"
-description: "Step-by-step GTA 6 stash bag duplication glitch for PS5 and Xbox Series X|S. Multiply stolen loot up to $320K per bag, dodge the pickup bug, and sell to the highest-paying fence."
+title: "GTA 6 Stash Bag Glitch: $1M in 5 Min (PS5 & Xbox)"
+description: "Duplicate GTA 6 stash bags up to $320K each on PS5 and Xbox Series X|S. Exact crouch loop, Apollo Aggregates loot, BuckMe caps, and fix for stuck bags."
 tags: ["GTA 6", "GTA 6 Money Glitch", "GTA 6 Guide", "Stash Bag Dupe", "PS5", "Xbox Series X", "GTA 6 Fences"]
 affiliateQuery: "GTA 6 PS5 Xbox Series X"
 faq: [{"q": "Has Rockstar patched the GTA 6 stash bag glitch yet?", "a": "As of late November 2026, it still works on both PS5 and Xbox Series X|S. Update 01.002.002 (PS5) / 1.0.2.2 (Xbox) from November 23 left the exploit untouched, though a hotfix is widely expected soon."}, {"q": "Why is my BuckMe payout stuck as pending?", "a": "Your BuckMe account has story-based balance caps: $15,000 in Chapter 1, around $100,000 in Chapter 3, and $2,000,000 even in Chapter 5. Anything above your cap stays pending until you spend cash at shops or raise your limit."}, {"q": "What should I do if I cannot pick the dropped stash bag back up?", "a": "Swap to your other protagonist (Jason or Lucia) and have them pick it up and continue the loop, or reload your manual save. Marked bills are reported to bug out far less often than narcotics."}, {"q": "Does this GTA 6 money glitch disable trophies or achievements?", "a": "No. Unlike the official $250,000 money cheat—which only unlocks after beating the story and disables saving, trophies, and achievements—the stash bag glitch lets you save normally and earn trophies."}]
