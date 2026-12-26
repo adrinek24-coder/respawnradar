@@ -1,6 +1,6 @@
 ---
-title: "GTA 6 Stash Bag Glitch: $1M in 5 Min (PS5 & Xbox)"
-description: "Duplicate GTA 6 stash bags up to $320K each on PS5 and Xbox Series X|S. Exact crouch loop, Apollo Aggregates loot, BuckMe caps, and fix for stuck bags."
+title: "GTA 6 Kingpin Bowling Safe Code (0300) + Port Gellhorn Codes"
+description: "GTA 6 Kingpin Bowling safe code is 0300. Find the back-office safe, all 3 Key Valuables, Brooks Boatworks (6823) & La Cascara (6969) codes, and trophy tips."
 tags: ["GTA 6", "Grand Theft Auto VI", "Kingpin Bowling", "Safe Code", "Port Gellhorn", "Guide", "Trophy", "Walkthrough"]
 affiliateQuery: "GTA 6 PS5"
 faq: [{"q": "What is the Kingpin Bowling safe code in GTA 6?", "a": "The combination is 0300. Make sure you enter all four digits including the leading zero—typing just 300 will not unlock it."}, {"q": "Do I need to find the code clue before opening the safe?", "a": "No. The code is fixed, not randomized, so you can punch 0300 straight into the safe at Kingpin Bowling without visiting Brooks Boatworks first."}, {"q": "Where is the Kingpin Bowling safe code located in-game?", "a": "It is written on a wall map upstairs inside the small gray building on the east side of Brooks Boatworks, another Kolt & Associates hideout in northern Port Gellhorn."}, {"q": "Is the Let's Go Bowling trophy missable?", "a": "No. If you miss one of the three Key Valuables during Hit Kingpin Bowling, the Illegal Operation respawns after a few in-game weeks (usually around Chapter 3) so you can go back and finish it."}]
