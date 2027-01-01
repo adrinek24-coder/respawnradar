@@ -361,7 +361,7 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     if args.feeds_only:
-        for topic in select_balanced(fetch_topics(), 20, max_per_source=10):
+        for topic in select_balanced(fetch_topics(), len(FEEDS) * 20, max_per_source=20):
             print(
                 f"[gta6={topic.is_gta6} guide={topic.is_guide}] "
                 f"{topic.source}: {topic.title}"
