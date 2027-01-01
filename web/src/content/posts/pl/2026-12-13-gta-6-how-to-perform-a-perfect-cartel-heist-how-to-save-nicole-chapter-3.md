@@ -1,41 +1,28 @@
 ---
-title: "GTA 6 Skok Kartelu: Jak uratować Nicole i obrobić bank"
-description: "Szukasz sposobu na uratowanie Nicole i perfekcyjny napad na Sinfrontera National Bank w GTA 6? Sprawdź wyjaśnienie głośnego poradnika i fakty."
-tags: ["gta 6", "grand theft auto vi", "skok kartelu", "poradnik gta 6", "uratuj nicole", "rockstar games"]
-affiliateQuery: "Grand Theft Auto VI Xbox Series X"
-faq: [{"q": "Czy Nicole i napad na bank w GTA 6 są prawdziwe?", "a": "Nie. GTA 6 nie miało jeszcze premiery, a głośny poradnik z misjami 'Safe Word' oraz napadem na Sinfrontera National Bank to primaaprilisowy żart redakcji IGN."}, {"q": "Kiedy oficjalnie zadebiutuje Grand Theft Auto 6?", "a": "Premiera GTA 6 planowana jest przez Rockstar Games na 2025 rok na konsolach PlayStation 5 oraz Xbox Series X/S."}]
+title: "GTA 6 — jak uratować Nicole podczas napadu na kartel?"
+description: "Nicole przeżyje, jeśli ekipa odjedzie razem opancerzoną ciężarówką. Według GamesRadar+ po rozpoczęciu ucieczki z eksplozjami nie da się już jej uratować na tej ścieżce."
+tags: ["GTA 6", "Nicole"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "Czy śmierć Nicole blokuje rozdział 4?", "a": "Według GamesRadar+ obie wersje zakończenia pozwalają przejść do czwartego rozdziału."}]
 lang: "pl"
 pubDate: "2026-12-13"
 category: "game"
-image: "https://i.ytimg.com/vi/gZ0qLusUkOU/hqdefault.jpg"
-videoId: "gZ0qLusUkOU"
+updatedDate: "2027-01-01"
 ---
 
-## Prawda o ratowaniu Nicole w napadzie na bank w GTA 6
+Nicole przeżyje, jeśli ekipa odjedzie razem opancerzoną ciężarówką. Według GamesRadar+ po rozpoczęciu ucieczki z eksplozjami nie da się już jej uratować na tej ścieżce.
 
-Jeśli szukasz konkretnej sekwencji kroków, by ocalić Nicole i zgarnąć wszystkie 10 paczek gotówki podczas napadu na Sinfrontera National Bank w Rozdziale 3 GTA 6: cały ten materiał to primaaprilisowa mistyfikacja i parodia przygotowana przez IGN. Gra Grand Theft Auto 6 nie miała jeszcze premiery, a rzekome misje przygotowawcze i śmierć załoganta to fikcyjne nawiązanie do skoków znanych z GTA 5.
+## Co powinno się wydarzyć w garażu?
 
-## Fikcyjny schemat napadu i misje wstępne
+Gdy Raul zauważy zniknięcie Felipe, poczekaj na następne ujęcie. Ciężarówka cofająca do podziemi banku oznacza udaną ucieczkę. Nicole wyjeżdża z grupą, nawet jeśli później już jej nie spotkasz.
 
-- Misja wstępna 1 (Company Property): Kradzież palników termicznych oraz furgonetki kartelu z doków.
-- Misja wstępna 2 (The Missing Link): Sabotaż węzła telekomunikacyjnego w celu wyłączenia cichego alarmu w banku.
-- Misja wstępna 3 (Safe Word): Przekazanie Nicole tajnego sygnału radiowego na wypadek komplikacji.
-- Misja wstępna 4 (Hidden Charges): Rozstawienie ładunków EMP na stacjach transformatorowych zasilających skarbiec.
-- Finał skoku (Sinfrontera National Bank): Podział na zespół w skarbcu i kontrolę zakładników; rzekome spóźnienie z sygnałem radiowym miało skutkować śmiercią Nicole.
+Jeżeli ciężarówka się nie pojawiła, przypomnij sobie czas w skarbcu. Krótki limit sugeruje błędy w przygotowaniach lub podczas napadu. Zachowaj bieżący zapis przed wczytaniem starszego.
 
-## Zestawienie fikcyjnych misji i założeń
+[GTA 6 Cartel Heist — jak zdobyć pełną minutę w skarbcu?](/pl/2026-12-16-how-to-complete-a-perfect-run-of-the-gta-6-cartel-heist/)
 
-| Misja / Etap | Cel zadania | Rzekomy wpływ na finał |
-| --- | --- | --- |
-| Company Property | Zdobycie sprzętu do cięcia skarbca | Skraca czas forsowania wrót pancerzych |
-| The Missing Link | Zagłuszenie łączności policji | Wydłuża czas przybycia jednostek SWAT |
-| Safe Word | Przekazanie hasła Nicole | Kluczowy warunek rzekomego ocalenia Nicole |
-| Hidden Charges | Zdetonowanie EMP przy transformatorach | Wyłącza kamery wewnątrz banku |
-| Sinfrontera Heist | Zebranie 10 paczek łupu i ucieczka | Gwarantuje maksymalną wypłatę dla ekipy |
+> Sprostowanie — GTA VI jest dostępne na PS5 i Xbox Series X|S. We wcześniejszej wersji błędnie podaliśmy, że gra czeka na premierę.
 
-## Przestroga dla graczy
+## Źródła
 
-- Uważaj na wirale w sieci: Wszystkie poradniki opisujące konkretne wybory fabularne i ratowanie postaci takich jak Nicole w GTA 6 to żarty lub fałszywe materiały.
-- Prawdziwe mechaniki napadów poznamy dopiero po oficjalnej premierze tytułu od Rockstar Games.
-
-Źródło: [YouTube IGN](<https://www.youtube.com/watch?v=gZ0qLusUkOU>)
+- [GamesRadar+](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-cartel-heist-perfect-run/>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)

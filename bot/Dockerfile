@@ -5,6 +5,5 @@ COPY requirements.txt /tmp/requirements.txt
 RUN --mount=type=secret,id=pip_ca_bundle \
     if [ -r /run/secrets/pip_ca_bundle ]; then export PIP_CERT=/run/secrets/pip_ca_bundle; fi && \
     pip install -r /tmp/requirements.txt
-COPY publish-loop.sh /usr/local/bin/publish-loop
 WORKDIR /repo
-ENTRYPOINT ["sh", "/usr/local/bin/publish-loop"]
+ENTRYPOINT ["python", "bot/hunter.py"]

@@ -1,36 +1,28 @@
 ---
-title: "GTA 6 Werte verbessern: Alle bekannten Infos zu Stats und Skills"
-description: "Erfahre, wie sich Charakterwerte und Stats in GTA 6 voraussichtlich steigern lassen, basierend auf Leaks, Trailern und bewährten GTA-Mechaniken."
-tags: ["GTA 6 Stats verbessern", "Grand Theft Auto VI", "Charakterwerte erhöhen", "GTA 6 Guide"]
-affiliateQuery: "Grand Theft Auto VI PlayStation 5"
-faq: [{"q": "Kann man Stats in GTA 6 wie in GTA 5 trainieren?", "a": "Rockstar Games hat das genaue Fortschrittssystem noch nicht offiziell im Detail enthüllt, aber basierend auf Trailern und Vorgängern wird es sehr wahrscheinlich klassische Skills wie Ausdauer, Schießen und Fahrkönnen geben."}, {"q": "Gibt es offizielle Cheats für Stats in GTA 6?", "a": "Zum aktuellen Release-Zeitpunkt gibt es noch keine bestätigten Cheat-Codes für maximale Werte, da das Spiel noch nicht erschienen ist."}]
+title: "GTA 6 — Gesundheit, Ausdauer und Fokus dauerhaft steigern"
+description: "Final Flush steigert die Ausdauer, Circles of Hell die Gesundheit und Iguana Shooting den Fokus. Wähle die Aktivität passend zum gewünschten Höchstwert."
+tags: ["GTA 6", "Final Flush"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "Wie erkenne ich einen dauerhaften Bonus?", "a": "Vergleiche den Höchstwert vor und nach der Aktivität. Ein wieder aufgefüllter Balken allein belegt keine höhere Obergrenze."}]
 lang: "de"
 pubDate: "2026-12-10"
 category: "game"
-image: "https://i.ytimg.com/vi/bur_PxttQTc/hqdefault.jpg"
-videoId: "bur_PxttQTc"
+updatedDate: "2027-01-01"
 ---
 
-Wer in Grand Theft Auto 6 von Beginn an die Nase vorn haben will, muss sich auf klassische RPG-Mechaniken und Aktivitäten in der Spielwelt einstellen. Da Rockstar Games bisher keine vollständigen Details zu den genauen Attributen veröffentlicht hat, orientieren sich erfahrene Spieler an den bewährten Systemen aus GTA 5 und Red Dead Redemption 2. Sobald das Spiel erscheint, lassen sich Werte wie Ausdauer, Schießgenauigkeit und Fahrphysik wieder gezielt durch wiederholte Aktionen trainieren.
+Final Flush steigert die Ausdauer, Circles of Hell die Gesundheit und Iguana Shooting den Fokus. Wähle die Aktivität passend zum gewünschten Höchstwert.
 
-## So steigerst du deine Werte effektiv
+## Wo fange ich an?
 
-- Ausdauer trainieren: Laufe, schwimme oder radle quer durch Leonida, um die Kondition deiner Charaktere Jason und Lucia zu erhöhen.
-- Schießfertigkeiten verbessern: Besuche Schießstände oder nutze Waffen in Missionen und Revieren, um den Rückstoß zu verringern und die Nachladezeit zu verkürzen.
-- Fahrkönnen maximieren: Fahre unfallfrei, nutze Stunts und setze dich oft hinter das Steuer, um Fahrzeuge in brenzligen Situationen besser zu kontrollieren.
-- Stärke aufbauen: Nahkämpfe und sportliche Aktivitäten im Fitnessstudio oder am Strand sorgen für mehr Schlagkraft.
+Für Ausdauer suchst du den QR-Code auf der Toilette in Corsair Key. Scanne ihn für Final Flush und folge der neuen Markierung. Crop Dusting ist eine Alternative für denselben Wert.
 
-## GTA 6 Stat-Mechaniken im Überblick
+Für Gesundheit besuchst du nachts die Garage in Port Gellhorn. Für Fokus wählst du Iguana Shooting. Laut GamesRadar+ erhöht die Entführung durch Außerirdische alle drei Höchstwerte.
 
-| Attribut | Voraussichtlicher Effekt | Effektive Trainingsmethode |
-| --- | --- | --- |
-| Ausdauer | Längeres Sprinten und Schwimmen | Dauerlauf und Radfahren |
-| Schießen | Weniger Rückstoß, schnelleres Nachladen | Schießstand und Missionen |
-| Fahren | Bessere Luftkontrolle und Grip | Hohe Geschwindigkeiten und Stunts |
-| Stärke | Höherer Nahkampfschaden | Nahkämpfe und Sport |
+[GTA 6 Hell House — wann öffnet die Garage in Port Gellhorn?](/de/2026-12-23-how-to-trigger-the-gta-6-satan-encounter-and-go-to-hell/)
 
-## Profi-Tipps für den Start
+> Korrektur — GTA VI ist für PS5 und Xbox Series X|S erhältlich. In einer früheren Fassung hieß es irrtümlich, die Veröffentlichung stehe noch bevor.
 
-Verschwende zu Beginn keine Zeit mit sinnlosem Farmen in abgesperrten Gebieten. Konzentriere dich stattdessen auf die Story-Missionen, da diese oft von Natur aus bestimmte Attribute stark boosten. Achte außerdem auf die individuellen Spezialfähigkeiten von Jason und Lucia, da diese das Gameplay massiv beeinflussen können.
+## Quellen
 
-Quelle: [YouTube IGN](<https://www.youtube.com/shorts/bur_PxttQTc>)
+- [GamesRadar+](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)

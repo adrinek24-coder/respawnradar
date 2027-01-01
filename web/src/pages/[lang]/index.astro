@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { size, topics, topicOf, label } from '../../archive';
+import Cover from '../../components/Cover.astro';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { languages, text, type Lang } from '../../i18n';
@@ -20,12 +22,12 @@ const getThumb = (data: { image?: string; videoId?: string }) =>
 const getFallback = (data: { videoId?: string }) =>
   data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/hqdefault.jpg` : '';
 
-const [heroMain, heroSide1, heroSide2, ...feedPosts] = posts;
+const [heroMain, heroSide1, heroSide2, ...feedPosts] = posts.slice(0, size);
+const picked = lang === 'en'
+  ? ['fix-the-railing', 'incursion-point', 'all-moses-vehicle', 'fly-across-it', '99-incredible']
+      .flatMap(key => posts.filter(post => post.id.includes(key) && post.data.updatedDate))
+  : [];
 const heroSides = [heroSide1, heroSide2].filter(Boolean);
-
-const activeCategories = (['game', 'hardware', 'deals'] as const).filter(cat =>
-  feedPosts.some(post => post.data.category === cat)
-);
 
 const ui = {
   de: { latest: 'NEUESTE GUIDES', all: 'Alle', video: 'VIDEO' },
@@ -40,18 +42,17 @@ const catBadge = {
 };
 ---
 
-<Base {lang} title={`RespawnPing | ${t.headline}`} description={t.intro} {alternates}>
+<Base {lang} title={lang === 'en' ? 'RespawnPing | GTA 6 guides and gaming news' : `RespawnPing | ${t.headline}`} description={lang === 'en' ? 'Browse GTA 6 missions, vehicle locations and secrets alongside guides and updates for other games.' : t.intro} {alternates}>
   {/* Editorial Magazine Bento Hero (3 Latest Stories) */}
+  {lang === 'en' && posts.some(p => topicOf(p) === 'gta-6') && <a href="/en/topics/gta-6/" class="mb-4 flex justify-between rounded-lg bg-lime-400 px-4 py-3 font-bold text-black hover:text-black hover:bg-lime-300">Search GTA 6 guides <span aria-hidden="true">→</span></a>}
   {heroMain && (
     <section class="grid gap-3 lg:grid-cols-12">
       {/* Main Lead Story (Left - 8 cols) */}
       <article class="group relative min-h-[340px] overflow-hidden rounded-xl bg-zinc-900 sm:min-h-[440px] lg:col-span-8">
         {getThumb(heroMain.data) ? (
-          <img
+          <Cover
             src={getThumb(heroMain.data)}
-            data-fallback={getFallback(heroMain.data)}
-            onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-            onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
+            fallback={getFallback(heroMain.data)}
             alt={heroMain.data.title}
             fetchpriority="high"
             class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -87,16 +88,12 @@ const catBadge = {
       {/* Secondary Stacked Stories (Right - 4 cols) */}
       <div class="grid gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
         {heroSides.map(post => {
-          const thumb = getThumb(post.data);
-          const fallback = getFallback(post.data);
+          const thumb = getFallback(post.data) || post.data.image;
           return (
             <article class="group relative min-h-[205px] overflow-hidden rounded-xl bg-zinc-900">
               {thumb ? (
-                <img
+                <Cover
                   src={thumb}
-                  data-fallback={fallback}
-                  onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-                  onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
                   alt={post.data.title}
                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -129,6 +126,19 @@ const catBadge = {
     </section>
   )}
 
+  {picked.length > 0 && (
+    <section class="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
+      <h2 class="eyebrow mb-2">Updated guides</h2>
+      <ul class="divide-y divide-zinc-800">
+        {picked.map(post => (
+          <li><a class="flex justify-between gap-3 py-3 font-semibold" href={`/${post.id}/`}>
+            {post.data.title}<span aria-hidden="true" class="text-lime-400">→</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <div class="my-8">
     <AdSlot {lang} placement="top" />
   </div>
@@ -141,24 +151,16 @@ const catBadge = {
         <h2 class="text-xl font-black uppercase tracking-tight text-white">{ui.latest}</h2>
       </div>
 
-      {activeCategories.length > 1 && (
-        <div class="flex flex-wrap gap-2" id="category-filters">
-          <button data-filter="all" class="filter-btn cursor-pointer border-b-2 border-lime-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-white">
-            {ui.all}
-          </button>
-          {activeCategories.map(cat => (
-            <button data-filter={cat} class="filter-btn cursor-pointer border-b-2 border-transparent px-2 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-white">
-              {t[cat]}
-            </button>
-          ))}
-        </div>
-      )}
+      <nav class="flex flex-wrap gap-4 font-bold text-lime-400">
+        {topics.filter(topic => posts.some(post => topicOf(post) === topic)).map(topic =>
+          <a href={`/${lang}/topics/${topic}/`}>{label(lang, topic)}</a>
+        )}
+      </nav>
     </div>
 
     <div class="divide-y divide-zinc-800/80">
       {feedPosts.map(({ id, data }) => {
-        const thumb = getThumb(data);
-        const fallback = getFallback(data);
+        const thumb = getFallback(data) || data.image;
         return (
           <article
             data-category={data.category}
@@ -167,11 +169,8 @@ const catBadge = {
             {/* Left Thumbnail */}
             <div class="relative aspect-video overflow-hidden rounded-lg bg-zinc-900 sm:col-span-4">
               {thumb ? (
-                <img
+                <Cover
                   src={thumb}
-                  data-fallback={fallback}
-                  onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-                  onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
                   alt={data.title}
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
@@ -221,28 +220,5 @@ const catBadge = {
     </div>
   </section>
 
-  <script>
-    function initCategoryFilters() {
-      const buttons = document.querySelectorAll<HTMLElement>('.filter-btn');
-      const cards = document.querySelectorAll<HTMLElement>('.post-card');
-      buttons.forEach(btn => {
-        if (btn.dataset.bound === '1') return;
-        btn.dataset.bound = '1';
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          document.querySelectorAll<HTMLElement>('.filter-btn').forEach(b => {
-            b.className = 'filter-btn cursor-pointer border-b-2 border-transparent px-2 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-white';
-          });
-          btn.className = 'filter-btn cursor-pointer border-b-2 border-lime-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-white';
-          cards.forEach(card => {
-            const cat = card.getAttribute('data-category');
-            card.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
-          });
-        });
-      });
-    }
-
-    initCategoryFilters();
-    document.addEventListener('astro:page-load', initCategoryFilters);
-  </script>
+  {posts.length > size && <a class="block py-6 font-bold text-lime-400" rel="next" href={`/${lang}/page/2/`}>{ui.latest} · 2 →</a>}
 </Base>

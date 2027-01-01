@@ -1,36 +1,28 @@
 ---
-title: "How to Boost Stats in GTA 6: Expected Skill Upgrades Guide"
-description: "Learn how character stats, skills, and attributes are expected to work in GTA 6 based on leaks, trailers, and previous Rockstar titles."
-tags: ["GTA 6 stats guide", "Grand Theft Auto 6 skills", "boost character stats", "GTA 6 gameplay tips"]
-affiliateQuery: "Grand Theft Auto VI Xbox Series X"
-faq: [{"q": "Will GTA 6 have RPG stat leveling like GTA 5?", "a": "While Rockstar has yet to detail every system, trailers and company history strongly point toward returning core skills like stamina, shooting, and driving."}, {"q": "Are there stat cheat codes for GTA 6 yet?", "a": "No official cheat codes are available yet since the game has not launched."}]
+title: "GTA 6 stat boosts — which activities raise Health, Stamina and Focus?"
+description: "Start with Final Flush for Stamina, Circles of Hell for Health or Iguana Shooting for Focus. These activities raise different maximum values."
+tags: ["GTA 6", "Final Flush"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "How can I check whether a boost was permanent?", "a": "Compare the maximum value before and after the activity. Refilling a partially depleted bar alone does not show that its limit increased."}]
 lang: "en"
 pubDate: "2026-12-10"
 category: "game"
-image: "https://i.ytimg.com/vi/bur_PxttQTc/hqdefault.jpg"
-videoId: "bur_PxttQTc"
+updatedDate: "2027-01-01"
 ---
 
-If you want to max out your characters early in Grand Theft Auto 6, you need to understand how Rockstar traditionally handles character progression. While official deep-dive details are still under wraps, analyzing trailers and previous titles like GTA 5 and Red Dead Redemption 2 gives us a clear roadmap. Expect core attributes like stamina, lung capacity, driving, and weapon handling to return and grow through active gameplay.
+Start with Final Flush for Stamina, Circles of Hell for Health or Iguana Shooting for Focus. These activities raise different maximum values.
 
-## Best Methods to Level Up Stats
+## Choose the reward before you travel
 
-- Build Stamina: Spend time running, swimming, and cycling across the open world to increase your characters' energy reserves.
-- Master Shooting: Hit the firing ranges or engage in combat encounters to reduce weapon recoil and speed up reload animations.
-- Improve Driving: Spend time behind the wheel, avoid crashes, and execute successful stunts to enhance vehicle handling.
-- Increase Strength: Engage in melee combat and physical activities to deal more damage up close.
+For Stamina, look for the bathroom QR code at Corsair Key. Scan it to start Final Flush and follow the new marker. Crop Dusting is another option for the same stat.
 
-## GTA 6 Attribute Breakdown
+For Health, check the nighttime garage encounter in Port Gellhorn. For Focus, look for Iguana Shooting instead. GamesRadar+ also lists the alien abduction as an event that raises all three maximums.
 
-| Attribute | Expected In-Game Benefit | Best Training Method |
-| --- | --- | --- |
-| Stamina | Longer sprinting and swimming duration | Running and cycling |
-| Shooting | Reduced recoil and faster reloading | Firing range and combat |
-| Driving | Better vehicle grip and air control | High-speed driving and stunts |
-| Strength | Increased melee attack power | Hand-to-hand combat |
+[GTA 6 Hell House — when to visit the garage in Port Gellhorn](/en/2026-12-23-how-to-trigger-the-gta-6-satan-encounter-and-go-to-hell/)
 
-## Pro Tips for Maximum Efficiency
+> Correction — GTA VI is available on PS5 and Xbox Series X|S. An earlier version incorrectly described it as unreleased.
 
-Don't waste hours grinding simple actions on day one. Play through the main campaign first, as many missions naturally push your core stats higher as part of the progression. Pay close attention to Jason and Lucia's unique abilities, as utilizing them correctly will make tricky encounters much easier.
+## Sources
 
-Source: [YouTube IGN](<https://www.youtube.com/shorts/bur_PxttQTc>)
+- [GamesRadar+](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-increase-stats-missions/>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)

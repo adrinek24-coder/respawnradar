@@ -38,10 +38,10 @@ export const legal: Record<Lang, Record<string, LegalPage>> = {
     about: {
       title: 'O nas',
       paragraphs: [
-        `${SITE_NAME} to niezależny, wielojęzyczny portal gamingowy stworzony dla graczy szukających konkretnych odpowiedzi bez zbędnego lania wody.`,
-        `Skupiamy się na tym, co naprawdę liczy się w trakcie rozgrywki: dokładnych lokalizacjach, sprawdzonych metodach na szybki progres, ukrytych sekretach, poradnikach sprzętowych oraz najciekawszych okazjach cenowych.`,
-        `Publikujemy w trzech językach (polskim, angielskim i niemieckim), łącząc szybki monitoring trendów ze świata gier z przejrzystymi instrukcjami krok po kroku i materiałami wideo.`,
-        `Serwis utrzymuje się z programów partnerskich (afiliacji) oraz reklam, dzięki czemu wszystkie poradniki są całkowicie darmowe.`,
+        `Adrian odpowiada za redakcję RespawnPing. Serwis publikuje poradniki o grach w językach angielskim, polskim i niemieckim.`,
+        `Jak powstają teksty\nW archiwum są artykuły i tłumaczenia wygenerowane automatycznie na podstawie kanałów RSS i opisów filmów. Trwa ich weryfikacja. Podpis redaktora nie oznacza, że osobiście przetestował każdą instrukcję.`,
+        `Źródła i poprawki\nW nowych opracowaniach oddzielamy informacje wydawcy od obserwacji graczy i redakcji zewnętrznych. Przy zgłaszaniu błędu podaj adres artykułu, platformę, wersję gry i opis problemu. Po poprawce merytorycznej pokazujemy datę aktualizacji.`,
+        `Finansowanie\nStrona może wyświetlać reklamy. Zakup z linku partnerskiego może przynieść nam prowizję.`,
       ],
     },
     contact: {
@@ -80,9 +80,10 @@ export const legal: Record<Lang, Record<string, LegalPage>> = {
     about: {
       title: 'About Us',
       paragraphs: [
-        `${SITE_NAME} is an independent, multilingual gaming portal built for players who want fast, actionable answers without filler.`,
-        `We cover game guides, exact locations, progression methods, glitches, hardware recommendations, and gaming deals across English, German, and Polish editions.`,
-        `Our content is supported through affiliate partnerships and advertising, keeping all guides free to access for every player.`,
+        `Adrian edits RespawnPing, a site covering game mechanics, missions and locations in English, Polish and German.`,
+        `How the archive was made\nEarlier articles and translations were generated automatically from feeds and video descriptions. Review of that archive is ongoing. The editor credit identifies who is responsible for corrections. It does not mean every route was playtested by Adrian.`,
+        `Sources and corrections\nFor new guides we distinguish publisher announcements from gameplay reported by players or other outlets. To flag an error, send the article URL, platform, game version and the step that failed. Substantive changes carry an updated date.`,
+        `Funding\nThe site may display ads and earn a commission from purchases through affiliate links.`,
       ],
     },
     contact: {
@@ -120,9 +121,10 @@ export const legal: Record<Lang, Record<string, LegalPage>> = {
     about: {
       title: 'Über uns',
       paragraphs: [
-        `${SITE_NAME} ist ein unabhängiges, mehrsprachiges Gaming-Portal für Spieler, die schnelle und praxisnahe Lösungen ohne Umwege suchen.`,
-        `Wir liefern Guides, Fundorte, Methoden, Hardware-Tipps und Gaming-Deals auf Deutsch, Englisch und Polnisch.`,
-        `Die Finanzierung erfolgt über Affiliate-Partnerschaften und Werbung, sodass alle Inhalte kostenlos zugänglich bleiben.`,
+        `Adrian betreut die Redaktion von RespawnPing. Wir veröffentlichen Spielhilfen zu Missionen, Fundorten und Spielmechaniken auf Englisch, Polnisch und Deutsch.`,
+        `Wie das Archiv entstanden ist\nÄltere Beiträge und Übersetzungen wurden automatisch aus RSS-Feeds und Videobeschreibungen erstellt. Die Überprüfung läuft noch. Der Name der Redaktion bedeutet nicht, dass Adrian jeden Schritt selbst im Spiel getestet hat.`,
+        `Quellen und Korrekturen\nBei neuen Beiträgen unterscheiden wir Angaben der Hersteller von Beobachtungen anderer Redaktionen und Spieler. Bitte nenne bei einer Fehlermeldung die URL, die Plattform, die Spielversion und den betroffenen Schritt. Bei inhaltlichen Korrekturen zeigen wir das Aktualisierungsdatum an.`,
+        `Finanzierung\nWir können Werbung einblenden und bei Käufen über Partnerlinks eine Provision erhalten.`,
       ],
     },
     contact: {

@@ -1,43 +1,28 @@
 ---
-title: "GTA 6 i Świat Leonida: Potwierdzone Fakty o NPC, Mapie i Rozgrywce"
-description: "Fakty i weryfikacja plotek o GTA 6: jak działa otwarty świat Vice City, co wiemy o sztucznej inteligencji NPC, bohaterach i dacie premiery gry Rockstara."
-tags: ["GTA 6", "Grand Theft Auto VI", "Rockstar Games", "PlayStation 5", "Xbox Series X", "Leonida", "Poradnik"]
-affiliateQuery: "Konsola PlayStation 5 Pro"
-faq: [{"q": "Kiedy premiera GTA 6?", "a": "Rockstar Games oraz Take-Two potwierdzili okno premierowe na jesień 2025 roku na konsolach PlayStation 5 oraz Xbox Series X/S."}, {"q": "Kim są główni bohaterowie GTA 6?", "a": "Potwierdzonymi protagonistami są Lucia i Jason, tworzący duet przestępczy na wzór współczesnych Bonnie i Clyde'a."}, {"q": "Czy GTA 6 zarobiło już miliardy dolarów?", "a": "Nie. Filmy i podcasty mówiące o miesięcznej obecności gry na rynku i miliardowych zyskach to czysto hipotetyczne dyskusje publicystyczne."}]
+title: "GTA 6 a gry AAA — co Rockstar potwierdza o Leonidzie?"
+description: "Jason i Lucia wpadają w sieć przestępczych powiązań w Leonidzie. Ile oficjalny opis mówi o skali świata GTA 6?"
+tags: ["GTA 6", "Leonida"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "Czy opis Rockstar podaje liczbę symulowanych zachowań NPC?", "a": "Nie. Podlinkowany opis przedstawia fabułę i nie podaje takich danych o zachowaniu tłumu."}]
 lang: "pl"
 pubDate: "2026-12-20"
 category: "game"
-image: "https://i.ytimg.com/vi/DfTLhPctojM/hqdefault.jpg"
-videoId: "DfTLhPctojM"
+updatedDate: "2027-01-01"
 ---
 
-## Prawda o stanie GTA 6: Fakty zamiast internetowych mitów
+Jason i Lucia wpadają w sieć przestępczych powiązań w Leonidzie. Ile oficjalny opis mówi o skali świata GTA 6?
 
-Grand Theft Auto 6 nie miało jeszcze premiery, mimo że w sieci pojawiają się satyryczne i publicystyczne dyskusje udające podsumowania miesiąc po debiucie. Oficjalne okno wydawnicze ustalone przez Take-Two Interactive to jesień 2025 roku na konsolach PlayStation 5 i Xbox Series X/S. Wszystkie doniesienia o rzekomych czterech miliardach dolarów zysku w dwadzieścia cztery godziny to jedynie teoretyczne kalkulacje twórców internetowych. Mimo to, oficjalne materiały i raporty techniczne dają jasny obraz tego, czego należy spodziewać się po stanie Leonida i nowym silniku Rockstara.
+## Trzy pytania o otwarty świat
 
-## Potwierdzone mechaniki i struktura świata
+Rockstar przedstawia Vice City i otaczający je stan. Lista miejsc opisuje scenerię, ale nie pozwala policzyć budynków, do których da się wejść.
 
-- Obszar stanu Leonida: Otrzymamy współczesne Vice City, plaże, bagna, podmiejskie getta oraz rozbudowane tereny podmokłe.
-- Dynamiczne zachowania NPC: Przechodnie posiadają zaawansowane skrypty reakcji na otoczenie, nagrywają incydenty telefonami komórkowymi i reagują na zachowanie gracza w czasie rzeczywistym.
-- Dwoje grywalnych bohaterów: Kampania opowiada historię Lucii i Jasona, umożliwiając przełączanie postaci podczas napadów i swobodnej eksploracji.
-- Wirtualne media społecznościowe: Wewnątrz gry zintegrowano platformę wideo na wzór TikToka, która rejestruje wydarzenia w mieście i wpływa na aktywności poboczne.
-- Ograniczenia ekwipunku: Wzorem Red Dead Redemption 2 ciężka broń palna będzie widoczna na ciele postaci lub przewożona w bagażnikach pojazdów, zastępując nielimitowane koło wyboru broni.
+Po nieudanej akcji bohaterowie muszą na sobie polegać. Z opisu fabuły nie wynika, kiedy w konkretnej misji można się między nimi przełączać.
 
-## Zestawienie: Fakty kontra plotki
+Porównując GTA 6 z inną grą, wykonaj w obu podobne zadanie i zapisz, na co masz wpływ. Sam montaż scen ze zwiastuna nie pozwala ocenić powtarzalności reakcji przechodniów.
 
-| Element gry | Status | Szczegóły techniczne |
-| --- | --- | --- |
-| Data premiery | Potwierdzona | Jesień 2025 r. na PS5 i Xbox Series X/S |
-| Wersja PC | Brak daty | Prawdopodobna premiera w późniejszym terminie |
-| Miejsce akcji | Potwierdzone | Stan Leonida oraz aglomeracja Vice City |
-| Postacie wiodące | Potwierdzone | Lucia oraz Jason jako grywalny duet |
-| Portale społecznościowe | Potwierdzone | Format pionowego wideo zintegrowany ze światem |
-| Rekordowe 4 mld $ | Fikcja / Żart | Hipotetyczny scenariusz z programów publicystycznych |
+> Sprostowanie — GTA VI jest dostępne na PS5 i Xbox Series X|S. We wcześniejszej wersji błędnie podaliśmy, że gra czeka na premierę.
 
-## Praktyczne wskazówki dla graczy
+## Źródła
 
-- Uważaj na fałszywe instalatory: W sieci nie ma żadnych wersji beta, plików testowych ani wersji demonstracyjnych GTA 6. Wszelkie strony oferujące pliki do pobrania to próby wyłudzenia danych lub instalacji malware.
-- Przygotuj przestrzeń dyskową: Skala świata i jakość tekstur przełożą się na rozmiar instalacji przekraczający 150-200 GB na dyskach SSD NVMe.
-- Monitoruj wymagania sprzętowe: Złożona symulacja tłumu i fizyki sprawi, że bazowe konsole będą mocno obciążone, co czyni modele z wyższej półki (np. PS5 Pro) potencjalnie najstabilniejszą platformą do grania w 60 klatkach na sekundę.
-
-Źródło: [YouTube IGN](<https://www.youtube.com/watch?v=DfTLhPctojM>)
+- [Rockstar Games](<https://www.rockstargames.com/VI>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)

@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import GtaDirectory from '../../components/GtaDirectory.astro';
+import Base from '../../layouts/Base.astro';
+import { languages, text, type Lang } from '../../i18n';
+import { topics, topicOf, label, size } from '../../archive';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  const rows = languages.flatMap(lang => {
+    const local = posts.filter(p => p.data.lang === lang).sort((a,b) => +b.data.pubDate - +a.data.pubDate);
+    const groups = [
+      { path: '', name: text[lang].latest, list: local },
+      ...topics.map(topic => ({
+        path: `topics/${topic}/`, name: label(lang, topic),
+        list: local.filter(p => topicOf(p) === topic),
+      })),
+    ];
+    return groups.flatMap(({path, name, list}) => {
+      const count = Math.ceil(list.length / size);
+      const route = (n: number) => path + (n === 1 ? '' : `page/${n}/`);
+      return Array.from({length: count}, (_, i) => ({
+        params: { lang, archive: route(i+1).slice(0,-1) },
+        props: {
+          directory: lang === "en" && path === "topics/gta-6/" && i === 0 ? list : undefined,
+          name, items: list.slice(i*size, (i+1)*size), page: i+1,
+          links: Array.from({length: count}, (_, j) => `/${lang}/${route(j+1)}`),
+        },
+      })).filter(row => row.params.archive);
+    });
+  });
+  const routes = new Set(rows.map(({ params }) => `${params.lang}/${params.archive}`));
+  return rows.map(({ params, props }) => ({
+    params,
+    props: {
+      ...props,
+      alternates: Object.fromEntries(languages
+        .filter(code => routes.has(`${code}/${params.archive}`))
+        .map(code => [code, `/${code}/${params.archive}/`])),
+    },
+  }));
+}
+const lang = Astro.params.lang as Lang;
+const {alternates, directory, name, items, page, links} = Astro.props;
+const heading = directory ? "GTA 6 guides, missions and secrets" : `${name} · ${{ en: 'Page', pl: 'Strona', de: 'Seite' }[lang]} ${page} / ${links.length}`;
+---
+<Base {lang} {alternates} title={`${heading} | RespawnPing`} description={directory ? "Search GTA 6 guides for missions, collectibles, vehicles and hidden encounters across Leonida." : `${heading} — ${items[0].data.title}`}>
+  <a class="text-lime-400" href={`/${lang}/`}>← RespawnPing</a>
+  <h1 class="my-6 text-3xl font-bold">{heading}</h1>
+  {directory && <GtaDirectory posts={directory} />}
+  {items.map(post => <article class="border-t border-zinc-800 py-5">
+    <h2 class="text-xl font-bold hover:text-lime-400"><a href={`/${post.id}/`}>{post.data.title}</a></h2>
+    <p class="mt-2 text-zinc-400">{post.data.description}</p>
+  </article>)}
+  <nav class="flex flex-wrap gap-4 py-6">
+    {links.map((href, i) => <a class="p-2 aria-current:text-lime-400" aria-current={page === i+1 ? 'page' : undefined} {href}>{i+1}</a>)}
+  </nav>
+</Base>

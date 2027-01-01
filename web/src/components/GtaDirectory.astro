@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { sectionOf } from '../archive';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+const groups = Map.groupBy(posts, sectionOf);
+const picks = [
+  ['fix-the-railing', 'Find the railing prompt', 'Home repairs'],
+  ['all-moses-vehicle', 'Track the Bandito and open the Vamos garage', 'Moses requests'],
+  ['cartel-heist-how-to-save', 'Save Nicole', 'Story spoilers'],
+  ['fly-across-it', 'Compare flight times', 'Map & travel'],
+  ['99-incredible', 'Find the Jet Ski Dog', 'Hidden encounters'],
+  ['boost-your-stats', 'Raise your maximum stats', 'Progression'],
+].flatMap(([key, title, label]) => {
+  const post = posts.find(p => p.id.includes(key));
+  return post ? [{ id: post.id, title, label }] : [];
+});
+---
+<p class="mb-6 max-w-2xl text-zinc-300">Pick a task or search the full Leonida archive by mission, vehicle or character. Story guides may reveal outcomes.</p>
+<div class="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  {picks.map(({id, title, label}) =>
+    <a class="rounded-xl border border-zinc-800 bg-zinc-900 p-4 hover:border-lime-400" href={`/${id}/`}>
+      <span class="eyebrow block mb-2">{label}</span>
+      <span class="font-bold">{title} →</span>
+    </a>)}
+</div>
+<guide-directory class="block mb-10">
+  <label class="block font-bold" hidden>Search all GTA 6 articles
+    <input type="search" class="my-3 block w-full rounded-lg border border-zinc-600 bg-zinc-900 p-3 font-normal" placeholder="Try Nicole, Thrax or railing" />
+  </label>
+  <p role="status" class="mb-2 text-sm text-zinc-400">{posts.length} articles</p>
+  {Array.from(groups, ([name, list]) => (
+    <details class="border-b border-zinc-800">
+      <summary class="cursor-pointer py-3 font-semibold">{name} <span class="text-lime-400" data-count>{list.length}</span></summary>
+      <ul class="pb-3">{list.map(p => <li><a href={`/${p.id}/`} class="block py-2 text-zinc-300">{p.data.title}</a></li>)}</ul>
+    </details>
+  ))}
+</guide-directory>
+<h2 class="text-xl font-bold pb-4">Latest GTA 6 articles</h2>
+<script>
+  if (!customElements.get('guide-directory')) customElements.define('guide-directory', class extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      this.querySelector('label')!.hidden = false;
+      const filter = () => {
+        const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let total = 0;
+        for (const section of this.querySelectorAll('details')) {
+          let count = 0;
+          for (const row of section.querySelectorAll('li')) {
+            const text = row.textContent?.toLowerCase() ?? '';
+            row.hidden = !words.every(w => text.includes(w));
+            if (!row.hidden) count++;
+          }
+          section.hidden = !count;
+          section.open = !!count && !!words.length;
+          section.querySelector('[data-count]')!.textContent = String(count);
+          total += count;
+        }
+        this.querySelector('[role=status]')!.textContent = total
+          ? `${total} article${total === 1 ? '' : 's'}` : 'No matches. Try a shorter search.';
+      };
+      input.oninput = filter;
+      filter();
+    }
+  });
+</script>

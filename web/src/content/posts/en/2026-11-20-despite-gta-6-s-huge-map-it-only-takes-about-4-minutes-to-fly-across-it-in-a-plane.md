@@ -1,53 +1,31 @@
 ---
-title: "GTA 6 Map Size & Travel Time: How Long to Fly Across Leonida (4 Minutes)"
-description: "How big is the GTA 6 map? Flying across Leonida takes about 4 minutes by plane—see what this reveals about map scale, ground travel time, and Vice City traversal."
-tags: ["GTA 6", "Grand Theft Auto", "Open World", "Gaming News", "Map Size"]
-affiliateQuery: "Grand Theft Auto VI game"
-faq: [{"q": "What is the source of the 4-minute GTA 6 flight time claim?", "a": "The claim comes from a PC Gamer report stating that despite GTA 6's huge map, flying across it in a plane takes only about four minutes."}, {"q": "Does the headline specify which plane or route was measured?", "a": "No. The headline alone does not confirm the aircraft class, top speed, altitude, flight path, or whether the figure reflects final release tuning."}, {"q": "Does a 4-minute flight mean the GTA 6 map will feel small?", "a": "Not necessarily. Air travel follows a straight line and skips roads, traffic, terrain, and neighborhood density, which usually makes open-world maps feel much larger on the ground."}, {"q": "What practical details should players check in future GTA 6 map coverage?", "a": "Look for the exact aircraft or vehicle used, the start and end points of the route, any speed caps, and how long ground traversal takes across busy areas."}]
+title: "GTA 6 map travel time — a 4-minute flight across Leonida"
+description: "PC Gamer timed a northbound flight in the Mammoth Dodo at 4 minutes 18 seconds. Here’s the route, what the timing covers and how to compare your run."
+tags: ["GTA 6", "Leonida", "Travel time", "Aircraft"]
+affiliateQuery: "GTA 6"
+faq: [{"q": "Does the flight establish the map’s size in miles?", "a": "No. You would need the route and ground speed over the entire flight to estimate distance. Area requires additional measurements."}, {"q": "Is 4:18 a speed record?", "a": "It is a reported Dodo flight time. It does not establish a minimum time for other aircraft."}]
 lang: "en"
 pubDate: "2026-11-20"
 category: "game"
+updatedDate: "2027-01-01"
 ---
 
-## What PC Gamer reports
+**4 minutes and 18 seconds** was PC Gamer’s real-world time for a flight from the southern tip of the archipelago to the northern edge of Leonida in a Mammoth Dodo seaplane.
 
-According to a report from PC Gamer, despite GTA 6 featuring a huge map, flying across it in a plane takes only about four minutes. Beyond that headline claim, no additional details, figures, or testing notes are supplied here.
+## What counts as crossing the map?
 
-Time-to-cross numbers often spark immediate debate among open-world fans. While four minutes sounds brief at first glance, flight duration by itself tells only part of the story.
+The route runs south to north. A flight starting at Jason’s house, a diagonal crossing and a trip between two city landmarks all use different endpoints. The published time gives you a reference for one aircraft and one route.
 
-## Confirmed headline points versus open questions
+## Compare your own flight
 
-Separating the reported headline from the missing context helps keep expectations grounded:
+- Mark the southern and northern endpoints before taking off. Decide whether to time a flying start or include takeoff.
+- Use a real-world stopwatch. Record the aircraft, route and start rule with the result.
+- Repeat with the same endpoints before comparing a different aircraft. Keep the time spent finding the plane separate.
 
-- Reported by PC Gamer: GTA 6 has a huge map, yet flying across it in a plane takes roughly four minutes.
-- Unclear aircraft class: A slow propeller aircraft and a fast jet would produce very different crossing times.
-- Unclear flight path: The headline does not state whether the route runs edge to edge, diagonally, or between specific landmarks.
-- Unclear methodology: It is not confirmed from the headline alone whether the estimate comes from official material, hands-on impressions, or community calculations.
-- Unclear final tuning: Aircraft speed caps and world streaming behavior can change before a game's final build.
+The benchmark is **4 × 60 + 18 = 258 seconds**. For example, a 4:30 run takes 270 seconds, or 12 seconds longer. That example is arithmetic, not a second flight test.
 
-## Why flight time alone does not define map scale
+If your goal is getting to a mission quickly, include the trip to the aircraft and the distance from your landing spot. Compare those with [ground travel options in Leonida](/en/2026-11-25-gta-6-how-to-fast-travel-and-travel-fast/).
 
-Flying cuts straight across an open world in a way ground travel never can. A plane ignores winding roads, intersections, traffic density, elevation changes, and restricted routes.
+## Sources
 
-Open-world developers also balance aircraft speeds carefully. Speed limits help the engine stream detailed environments smoothly while keeping travel times readable during missions.
-
-As a result, perceived map size depends just as much on street-level detail, variety between regions, and how much there is to do along the way as it does on raw air-travel duration.
-
-## Practical factors to compare when judging open-world maps
-
-Without official technical specs available from this report, practical considerations offer a clearer way to judge scale:
-
-| Consideration | What it tells players | Key limitation to keep in mind |
-| --- | --- | --- |
-| Plane crossing time | Gives a rough sense of total span relative to air speed | Heavily skewed by aircraft type and speed caps |
-| Ground driving time | Better reflects everyday pacing and mission travel | Depends on road layouts, traffic, and vehicle handling |
-| World density | Shows how rich cities, interiors, and side areas feel | Cannot be captured by a simple timer |
-| Terrain and verticality | Highlights elevation, water routes, and layered districts | Easy to overlook when flying high above the map |
-
-## Practical checks for players following GTA 6 news
-
-When more detailed map coverage or official footage appears, check whether reporters define the exact route and aircraft category. Knowing whether a trip was measured in a slow starter plane or a top-tier jet changes how the four-minute figure reads.
-
-Comparing air travel against driving times and neighborhood density will give a far more reliable picture of how expansive GTA 6 feels once players are actually exploring on the ground.
-
-Source: [PC Gamer](<https://www.pcgamer.com/games/grand-theft-auto/gta-6-how-long-to-fly-across-map/>)
+- [PC Gamer — timed flight with video](<https://www.pcgamer.com/games/grand-theft-auto/gta-6-how-long-to-fly-across-map/>)

@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { topicOf, label, related } from '../../archive';
+import Cover from '../../components/Cover.astro';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import AffiliateBox from '../../components/AffiliateBox.astro';
@@ -35,12 +37,6 @@ const coverImage = data?.videoId
   : data?.image;
 
 const allPosts = data ? await getCollection('posts') : [];
-const allLangPosts = data
-  ? allPosts
-      .filter(entry => entry.data.lang === lang)
-      .sort((a, b) => +b.data.pubDate - +a.data.pubDate)
-  : [];
-
 const alternates = data
   ? Object.fromEntries(
       allPosts
@@ -53,20 +49,8 @@ const alternates = data
         .map(code => [code, `/${code}/${slug}/`])
     );
 
-const relatedPosts = data && post
-  ? allLangPosts
-      .filter(entry => entry.id !== post.id)
-      .map(entry => {
-        const sharedTags = entry.data.tags.filter(tag =>
-          data.tags.some(myTag => myTag.toLowerCase() === tag.toLowerCase())
-        ).length;
-        const sameCategory = entry.data.category === data.category ? 1 : 0;
-        return { post: entry, score: sharedTags * 3 + sameCategory };
-      })
-      .sort((a, b) => b.score - a.score || +b.post.data.pubDate - +a.post.data.pubDate)
-      .slice(0, 3)
-      .map(item => item.post)
-  : [];
+const relatedPosts = post ? related(post, allPosts) : [];
+const authorPath = `/${lang}/about/#adrian`;
 
 const url = new URL(Astro.url.pathname, siteUrl).href;
 const homeUrl = new URL(`/${lang}/`, siteUrl).href;
@@ -111,6 +95,8 @@ const categoryColors = {
   deals: 'bg-amber-400 text-black',
 };
 
+const section = post && topicOf(post);
+const sectionPath = `/${lang}/topics/${section}/`;
 const schema = data && {
   '@context': 'https://schema.org',
   '@graph': [
@@ -120,17 +106,18 @@ const schema = data && {
       description: data.description,
       ...(coverImage ? { image: [coverImage] } : {}),
       datePublished: data.pubDate.toISOString(),
-      dateModified: data.pubDate.toISOString(),
+      dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
       inLanguage: lang,
       mainEntityOfPage: url,
-      author: { '@type': 'Person', name: 'Adrian' },
+      author: { '@type': 'Person', name: 'Adrian', url: new URL(authorPath, siteUrl).href },
       publisher: { '@type': 'Organization', name: 'RespawnPing', url: siteUrl.href },
     },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: ui.home, item: homeUrl },
-        { '@type': 'ListItem', position: 2, name: data.title, item: url },
+        { '@type': 'ListItem', position: 2, name: section && label(lang, section), item: new URL(sectionPath, siteUrl).href },
+        { '@type': 'ListItem', position: 3, name: data.title, item: url },
       ],
     },
     ...(data.faq.length > 0
@@ -152,7 +139,7 @@ const schema = data && {
 <Base
   {lang}
   title={`${data?.title ?? page?.title} | RespawnPing`}
-  description={data?.description ?? page?.title ?? ''}
+  description={data?.description ?? (slug === 'about' ? page?.paragraphs[0] : page?.title) ?? ''}
   article={!!data}
   image={coverImage}
   {alternates}
@@ -167,8 +154,9 @@ const schema = data && {
           href={`/${lang}/`}
           class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-lime-400"
         >
-          &larr; {ui.back}
+          &larr; {ui.home}
         </a>
+        {section && <a class="ml-3 text-xs font-bold text-lime-400" href={sectionPath}> / {label(lang, section)}</a>}
       </div>
 
       <AdSlot {lang} placement="top" />
@@ -182,6 +170,9 @@ const schema = data && {
           <time class="text-zinc-400" datetime={data.pubDate.toISOString()}>
             {data.pubDate.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}
           </time>
+          {data.updatedDate && <time class="text-lime-400" datetime={data.updatedDate.toISOString()}>
+            {{en: "Updated", pl: "Aktualizacja", de: "Aktualisiert"}[lang]} {data.updatedDate.toLocaleDateString(lang, { dateStyle: "long", timeZone: "UTC" })}
+          </time>}
           <span class="text-zinc-600">&bull;</span>
           <span class="text-lime-400">{readTime} {ui.readMin}</span>
         </div>
@@ -199,7 +190,7 @@ const schema = data && {
             A
           </span>
           <div class="leading-tight">
-            <span class="font-bold text-zinc-200">{ui.by} Adrian</span>
+            <a class="font-bold text-lime-300 underline" href={authorPath}>{ui.by} Adrian</a>
             <span class="ml-1.5 text-[11px] text-zinc-500">({ui.role})</span>
           </div>
         </div>
@@ -234,7 +225,7 @@ const schema = data && {
       ) : (
         coverImage && (
           <figure class="mb-8 overflow-hidden rounded-xl bg-zinc-900">
-            <img
+            <Cover
               src={coverImage}
               alt={data.title}
               fetchpriority="high"
@@ -293,7 +284,7 @@ const schema = data && {
                 <article class="group relative flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/50 transition-all hover:border-lime-400/50">
                   <div class="aspect-video w-full overflow-hidden bg-zinc-950">
                     {relThumb && (
-                      <img
+                      <Cover
                         src={relThumb}
                         alt={rel.data.title}
                         loading="lazy"
@@ -324,9 +315,11 @@ const schema = data && {
     page && (
       <article class="copy mx-auto max-w-3xl">
         <h1 class="text-4xl font-black text-white">{page.title}</h1>
+        {slug === 'about' && <h2 id="adrian" class="scroll-mt-24">Adrian · {ui.role}</h2>}
         {page.paragraphs.map(paragraph => (
           <p class="whitespace-pre-line text-zinc-300">{paragraph}</p>
         ))}
+        {slug === 'about' && <a class="mt-4 inline-block" href={`/${lang}/contact/`}>{t.contact} →</a>}
       </article>
     )
   )}

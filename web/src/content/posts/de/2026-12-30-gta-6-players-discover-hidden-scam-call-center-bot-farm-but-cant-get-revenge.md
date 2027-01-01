@@ -1,37 +1,27 @@
 ---
-title: "GTA 6: Fake-Callcenter und Bot-Farm in Leonida entdeckt – Alle Details"
-description: "In GTA 6 haben Community-Analysten ein verstecktes Betrugs-Callcenter samt Bot-Farm entdeckt. Erfahre, was dahintersteckt und ob man die Scammer erledigen kann."
-tags: ["GTA 6", "Grand Theft Auto VI", "Rockstar Games", "Easter Eggs", "Leonida", "Leaks"]
-affiliateQuery: "Grand Theft Auto VI PS5"
-faq: [{"q": "Kann man das Callcenter in GTA 6 bereits im Spiel überfallen?", "a": "Nein. GTA 6 ist noch nicht erschienen. Die Entdeckung stammt aus tiefgehenden Frame-Analysen des offiziellen Trailer-Materials und Leak-Archiven der Mapping-Community."}, {"q": "Wird man Betrugs-Zentren im fertigen Spiel infiltrieren können?", "a": "Rockstar integriert solche Satire-Orte traditionell in Missionen oder Heists, ähnlich wie Lifeinvader in GTA 5. Eine interaktive Rache-Mission ist wahrscheinlich, aber noch unbestätigt."}]
+title: "GTA 6 — was steckt hinter dem Callcenter in Ambrosia?"
+description: "Spieler fanden in Ambrosia ein leeres Büro voller Headsets und miteinander verbundener Telefone. Lässt sich der Betrieb stilllegen?"
+tags: ["GTA 6", "Ambrosia"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "Kann man die Betrüger zur Rede stellen?", "a": "Der Bericht nennt keine entsprechende Mission. Ein einzelner Besuch im leeren Büro schließt weitere Begegnungen nicht aus."}]
 lang: "de"
 pubDate: "2026-12-30"
 category: "game"
 image: "https://www.dexerto.com/cdn-image/wp-content/uploads/2026/12/29/gta-6-scam-calls-ai-bot.jpg?width=1080&quality=75&format=auto"
+updatedDate: "2027-01-01"
 ---
 
-## Was hinter dem Callcenter- und Bot-Farm-Fund in GTA 6 steckt
+Spieler fanden in Ambrosia ein leeres Büro voller Headsets und miteinander verbundener Telefone. Lässt sich der Betrieb stilllegen?
 
-Rockstars kommendes GTA 6 nimmt moderne Phishing-Netzwerke, Krypto-Scams und Social-Media-Botfarmen direkt aufs Korn. Aufmerksame Fans und Mapper haben in detailreichen Bildanalysen des Vice-City- und Leonida-Materials versteckte Gebäudekomplexe identifiziert, die als illegale Callcenter und Serverfarmen für Telefonbetrug eingerichtet sind. Da das Spiel noch nicht veröffentlicht ist, bleibt Spielern die ersehnte Rache an den Spam-Anrufern vorerst verwehrt, doch die Indizien deuten auf eine handfeste Satire-Mission oder einen Heist hin.
+## Was die Aufnahme zeigt
 
-## Die wichtigsten Fakten zum Leonida-Scam-Center
+Laut Dexerto zeigt ein am 27. Dezember von GTA VI Centre geteiltes Video Jason und Lucia zwischen Schreibtischreihen. Mehrere verkabelte Smartphones führten zur Vermutung, es handle sich um eine Botfarm.
 
-- **Standort-Hinweise:** Das verdächtige Gebäude befindet sich in den Industrie- und Vorortbezirken von Leonida, getarnt als unscheinbares IT-Dienstleistungs- oder Logistikbüro.
-- **Visuelle Details:** Zu sehen sind enge Schreibtischreihen mit Billig-Headsets, Whiteboards voller Fake-Verkaufsskripte und Racks voll zusammengeschalteter Smartphones für Klick- und Bot-Betrug.
-- **Rockstars Satire-Muster:** Nach Lifeinvader und Cluckin' Bell greift Rockstar hier die globale Pest automatisierter Betrugsanrufe und Fake-Follower-Fabriken auf.
-- **Gameplay-Potenzial:** Die Community rechnet fest mit Infiltrations- oder Zerstörungs-Aufträgen von Lucia oder Jason, vergleichbar mit den Hacker-Missionen aus GTA 5 und GTA Online.
+Beim Besuch war niemand im Büro. Die Bilder verraten weder den Betreiber noch den Ursprung der automatisierten Anrufe bei Lucia.
 
-## Übersicht: Entdeckte Details und Missions-Potenzial
+> Korrektur — GTA VI ist für PS5 und Xbox Series X|S erhältlich. In einer früheren Fassung hieß es irrtümlich, die Veröffentlichung stehe noch bevor.
 
-| Element | Beobachteter Inhalt | Mögliche Ingame-Funktion |
-| --- | --- | --- |
-| Arbeitsbereich | Dicht gedrängte Cubicles mit Monitoren & Skripten | Infiltrationsziel / Feuergefecht |
-| Handy-Farmen | Gestapelte Geräte an Ladestationen | Hacking-Minispiel oder Sabotage-Ziel |
-| Firmenfassade | Vage IT- & Tech-Support-Firmenschilder | Tarnung für Nebenmissionen / Strangers |
-| Safe / Loot | Dokumente und Krypto-Ledger im Büro | Beute für Jason & Lucias Raubzüge |
+## Quellen
 
-## Community-Einschätzung und Ausblick
-
-Mach dir keine Illusionen über angebliche 'bereits spielbare Rache-Mods': Alle aktuellen Clips und Screenshots basieren auf archivierten Vorab-Leaks und akribischen Trailer-Breakdowns. Wenn GTA 6 erscheint, wird die Auslöschung dieses Scam-Centers garantiert eine der befriedigendsten Nebenaktivitäten im gesamten Spiel. Halte bei Release direkt in den Gewerbegebieten abseits des Ocean Drive nach verdächtigen Servergeräuschen und Wachleuten Ausschau.
-
-Quelle: [Dexerto](<https://www.dexerto.com/gta/gta-6-players-discover-hidden-scam-call-center-bot-farm-but-cant-get-revenge-3440108/>)
+- [Dexerto](<https://www.dexerto.com/gta/gta-6-players-discover-hidden-scam-call-center-bot-farm-but-cant-get-revenge-3440108/>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)
