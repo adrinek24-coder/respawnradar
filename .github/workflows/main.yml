@@ -1,26 +1,18 @@
-name: Publish gaming news
-
+name: Prepare English drafts
 on:
-  schedule:
-    # 06:17 UTC (07:17 PL), 13:17 UTC (14:17 PL), 20:17 UTC (21:17 PL)
-    - cron: '17 6,13,20 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: RespawnPing-autopublish
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  publish:
+  draft:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -30,37 +22,15 @@ jobs:
 
       - run: pip install -r bot/requirements.txt
 
-      - name: Generate articles
-        id: generate
-        continue-on-error: true
+      - run: python -m unittest discover -s bot
+      - name: Prepare drafts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
-          MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '2' }}
+          MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '1' }}
         run: python bot/hunter.py
-
-      - uses: actions/setup-node@v4
+      - uses: actions/upload-artifact@v4
         with:
-          node-version: '24'
-          cache: npm
-          cache-dependency-path: web/package-lock.json
-
-      - name: Build before publishing
-        working-directory: web
-        env:
-          ASTRO_TELEMETRY_DISABLED: '1'
-        run: npm ci && npm run build
-
-      - name: Commit and push
-        run: |
-          git add -- ':(glob)web/src/content/posts/*/*.md' data/published_trends.json
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Publish RespawnPing articles'
-          git pull --rebase origin main
-          git push origin HEAD:main
-
-      - name: Report generation failures
-        if: steps.generate.outcome == 'failure'
-        run: exit 1
+          name: english-review
+          path: drafts/en/
+          if-no-files-found: warn

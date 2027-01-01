@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { topicOf, label } from '../../archive';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import AffiliateBox from '../../components/AffiliateBox.astro';
@@ -55,7 +56,7 @@ const alternates = data
 
 const relatedPosts = data && post
   ? allLangPosts
-      .filter(entry => entry.id !== post.id)
+      .filter(entry => entry.id !== post.id && topicOf(entry) === topicOf(post))
       .map(entry => {
         const sharedTags = entry.data.tags.filter(tag =>
           data.tags.some(myTag => myTag.toLowerCase() === tag.toLowerCase())
@@ -63,6 +64,7 @@ const relatedPosts = data && post
         const sameCategory = entry.data.category === data.category ? 1 : 0;
         return { post: entry, score: sharedTags * 3 + sameCategory };
       })
+      .filter(item => item.score >= 3)
       .sort((a, b) => b.score - a.score || +b.post.data.pubDate - +a.post.data.pubDate)
       .slice(0, 3)
       .map(item => item.post)
@@ -111,6 +113,8 @@ const categoryColors = {
   deals: 'bg-amber-400 text-black',
 };
 
+const section = post && topicOf(post);
+const sectionPath = `/${lang}/topics/${section}/`;
 const schema = data && {
   '@context': 'https://schema.org',
   '@graph': [
@@ -130,7 +134,8 @@ const schema = data && {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: ui.home, item: homeUrl },
-        { '@type': 'ListItem', position: 2, name: data.title, item: url },
+        { '@type': 'ListItem', position: 2, name: section && label(lang, section), item: new URL(sectionPath, siteUrl).href },
+        { '@type': 'ListItem', position: 3, name: data.title, item: url },
       ],
     },
     ...(data.faq.length > 0
@@ -167,8 +172,9 @@ const schema = data && {
           href={`/${lang}/`}
           class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-lime-400"
         >
-          &larr; {ui.back}
+          &larr; {ui.home}
         </a>
+        {section && <a class="ml-3 text-xs font-bold text-lime-400" href={sectionPath}> / {label(lang, section)}</a>}
       </div>
 
       <AdSlot {lang} placement="top" />

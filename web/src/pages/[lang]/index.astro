@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { size, topics, topicOf, label } from '../../archive';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { languages, text, type Lang } from '../../i18n';
@@ -20,12 +21,8 @@ const getThumb = (data: { image?: string; videoId?: string }) =>
 const getFallback = (data: { videoId?: string }) =>
   data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/hqdefault.jpg` : '';
 
-const [heroMain, heroSide1, heroSide2, ...feedPosts] = posts;
+const [heroMain, heroSide1, heroSide2, ...feedPosts] = posts.slice(0, size);
 const heroSides = [heroSide1, heroSide2].filter(Boolean);
-
-const activeCategories = (['game', 'hardware', 'deals'] as const).filter(cat =>
-  feedPosts.some(post => post.data.category === cat)
-);
 
 const ui = {
   de: { latest: 'NEUESTE GUIDES', all: 'Alle', video: 'VIDEO' },
@@ -141,18 +138,11 @@ const catBadge = {
         <h2 class="text-xl font-black uppercase tracking-tight text-white">{ui.latest}</h2>
       </div>
 
-      {activeCategories.length > 1 && (
-        <div class="flex flex-wrap gap-2" id="category-filters">
-          <button data-filter="all" class="filter-btn cursor-pointer border-b-2 border-lime-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-white">
-            {ui.all}
-          </button>
-          {activeCategories.map(cat => (
-            <button data-filter={cat} class="filter-btn cursor-pointer border-b-2 border-transparent px-2 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-white">
-              {t[cat]}
-            </button>
-          ))}
-        </div>
-      )}
+      <nav class="flex flex-wrap gap-4 font-bold text-lime-400">
+        {topics.filter(topic => posts.some(post => topicOf(post) === topic)).map(topic =>
+          <a href={`/${lang}/topics/${topic}/`}>{label(lang, topic)}</a>
+        )}
+      </nav>
     </div>
 
     <div class="divide-y divide-zinc-800/80">
@@ -221,28 +211,5 @@ const catBadge = {
     </div>
   </section>
 
-  <script>
-    function initCategoryFilters() {
-      const buttons = document.querySelectorAll<HTMLElement>('.filter-btn');
-      const cards = document.querySelectorAll<HTMLElement>('.post-card');
-      buttons.forEach(btn => {
-        if (btn.dataset.bound === '1') return;
-        btn.dataset.bound = '1';
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          document.querySelectorAll<HTMLElement>('.filter-btn').forEach(b => {
-            b.className = 'filter-btn cursor-pointer border-b-2 border-transparent px-2 py-1 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-white';
-          });
-          btn.className = 'filter-btn cursor-pointer border-b-2 border-lime-400 px-2 py-1 text-xs font-black uppercase tracking-wider text-white';
-          cards.forEach(card => {
-            const cat = card.getAttribute('data-category');
-            card.style.display = (filter === 'all' || cat === filter) ? '' : 'none';
-          });
-        });
-      });
-    }
-
-    initCategoryFilters();
-    document.addEventListener('astro:page-load', initCategoryFilters);
-  </script>
+  {posts.length > size && <a class="block py-6 font-bold text-lime-400" rel="next" href={`/${lang}/page/2/`}>{ui.latest} · 2 →</a>}
 </Base>

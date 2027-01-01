@@ -31,7 +31,6 @@ const resolvedAlternates: Record<Lang, string> = {
   en: alternates.en || '/en/',
   pl: alternates.pl || '/pl/',
 };
-const xDefaultHref = new URL(resolvedAlternates.en, siteUrl).href;
 
 const footerLinks: Record<Lang, { href: string; label: string }[]> = {
   en: [
@@ -69,14 +68,14 @@ const footerLinks: Record<Lang, { href: string; label: string }[]> = {
     <link rel="shortcut icon" href="/favicon.svg" />
     <link rel="canonical" href={canonical} />
 
-    {languages.map(code => (
+    {languages.filter(code => alternates[code]).map(code => (
       <link
         rel="alternate"
         hreflang={code}
         href={new URL(resolvedAlternates[code], siteUrl).href}
       />
     ))}
-    <link rel="alternate" hreflang="x-default" href={xDefaultHref} />
+    {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, siteUrl).href} />}
 
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:title" content={title} />

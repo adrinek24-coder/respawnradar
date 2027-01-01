@@ -9,14 +9,8 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      i18n: {
-        defaultLocale: 'en',
-        locales: {
-          en: 'en',
-          de: 'de',
-          pl: 'pl',
-        },
-      },
+      // Translation pairs are declared in HTML only.
+      filter: url => new URL(url).pathname !== "/",
     }),
   ],
 });
