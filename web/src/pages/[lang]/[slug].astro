@@ -89,14 +89,19 @@ const ui = {
   },
 }[lang];
 
-const categoryColors = {
-  game: 'bg-lime-400 text-black',
-  hardware: 'bg-cyan-400 text-black',
-  deals: 'bg-amber-400 text-black',
-};
-
 const section = post && topicOf(post);
 const sectionPath = `/${lang}/topics/${section}/`;
+const labels = {
+  en: ['Quick answer', 'On this page', 'Route'],
+  pl: ['Krótka odpowiedź', 'Spis treści', 'Trasa'],
+  de: ['Kurz erklärt', 'Inhalt', 'Route'],
+}[lang];
+const sections = rendered?.headings.filter(h => h.depth === 2) ?? [];
+const contents = [
+  ...sections,
+  ...(data?.faq.length ? [{slug: 'rp-faq', text: ui.quickFaq}] : []),
+  ...(relatedPosts.length ? [{slug: 'rp-related', text: ui.related}] : []),
+];
 const schema = data && {
   '@context': 'https://schema.org',
   '@graph': [
@@ -148,61 +153,44 @@ const schema = data && {
   {schema && <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
 
   {data && Content ? (
-    <article class="mx-auto max-w-4xl">
-      <div class="mb-6">
-        <a
-          href={`/${lang}/`}
-          class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 transition-colors hover:text-lime-400"
-        >
-          &larr; {ui.home}
-        </a>
-        {section && <a class="ml-3 text-xs font-bold text-lime-400" href={sectionPath}> / {label(lang, section)}</a>}
-      </div>
-
-      <AdSlot {lang} placement="top" />
-
-      {/* Header */}
-      <header class="mt-6 mb-8 border-b border-zinc-800 pb-6">
-        <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider">
-          <span class={`px-2 py-0.5 text-[10px] font-black ${categoryColors[data.category]}`}>
-            {t[data.category]}
-          </span>
-          <time class="text-zinc-400" datetime={data.pubDate.toISOString()}>
-            {data.pubDate.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}
+    <article class="guide">
+      <nav class="mb-5 flex items-center gap-3 text-sm font-semibold text-zinc-400">
+        <a href={`/${lang}/`}>{ui.home}</a>
+        <span aria-hidden="true">/</span>
+        <a class="text-lime-400" href={sectionPath}>{section && label(lang, section)}</a>
+      </nav>
+      <header class="mb-6">
+        <h1 class="max-w-4xl text-3xl font-black tracking-tight text-white leading-tight sm:text-5xl">{data.title}</h1>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-zinc-400">
+          <a class="font-bold text-lime-300" href={authorPath}>{ui.by} Adrian</a>
+          <time datetime={data.pubDate.toISOString()}>
+            {data.pubDate.toLocaleDateString(lang, { dateStyle: 'medium', timeZone: 'UTC' })}
           </time>
-          {data.updatedDate && <time class="text-lime-400" datetime={data.updatedDate.toISOString()}>
-            {{en: "Updated", pl: "Aktualizacja", de: "Aktualisiert"}[lang]} {data.updatedDate.toLocaleDateString(lang, { dateStyle: "long", timeZone: "UTC" })}
+          {data.updatedDate && <time class="text-zinc-200" datetime={data.updatedDate.toISOString()}>
+            {{en: "Updated", pl: "Aktualizacja", de: "Aktualisiert"}[lang]} {data.updatedDate.toLocaleDateString(lang, { dateStyle: "medium", timeZone: "UTC" })}
           </time>}
-          <span class="text-zinc-600">&bull;</span>
-          <span class="text-lime-400">{readTime} {ui.readMin}</span>
+          <span>{readTime} {ui.readMin}</span>
         </div>
-
-        <h1 class="mt-4 text-3xl font-black tracking-tight text-white leading-tight sm:text-5xl">
-          {data.title}
-        </h1>
-        <p class="mt-4 text-base text-zinc-300 leading-relaxed sm:text-lg">
-          {data.description}
-        </p>
-
-        {/* Pasek autora */}
-        <div class="mt-5 flex items-center gap-2.5 border-t border-zinc-800/70 pt-4 text-xs text-zinc-400">
-          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-lime-400/15 font-black text-lime-400 ring-1 ring-lime-400/30">
-            A
-          </span>
-          <div class="leading-tight">
-            <a class="font-bold text-lime-300 underline" href={authorPath}>{ui.by} Adrian</a>
-            <span class="ml-1.5 text-[11px] text-zinc-500">({ui.role})</span>
-          </div>
-        </div>
-
-        {data.tags.length > 0 && (
-          <div class="mt-4 flex flex-wrap gap-2">
-            {data.tags.map(tag => (
-              <span class="rounded bg-zinc-900 px-2 py-0.5 text-xs font-semibold text-zinc-400 ring-1 ring-zinc-800">#{tag}</span>
-            ))}
-          </div>
-        )}
       </header>
+      <div class="reading-grid">
+      <div class="min-w-0">
+        {data.quickAnswer ? (
+          <section class="answer">
+            <h2 class="eyebrow mb-2">{labels[0]}</h2>
+            <p>{data.quickAnswer}</p>
+          </section>
+        ) : <p class="mb-6 text-lg text-zinc-300">{data.description}</p>}
+        {contents.length > 1 && <details class="contents mb-5 lg:hidden">
+          <summary class="cursor-pointer py-3 font-bold text-lime-300">{labels[1]}</summary>
+          <nav class="toc" aria-label={labels[1]}>
+            {contents.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+          </nav>
+        </details>}
+        {data.route && <figure class="route">
+          <figcaption class="eyebrow">{labels[2]}</figcaption>
+          <ol>{data.route.map(point => <li>{point}</li>)}</ol>
+        </figure>}
+        <AdSlot {lang} placement="top" />
 
       {/* Embedded YouTube Video OR Cover Image */}
       {data.videoId ? (
@@ -240,15 +228,13 @@ const schema = data && {
         <Content />
       </div>
 
-      <div class="my-8">
-        <AdSlot {lang} placement="in-article" />
+      <AdSlot {lang} placement="in-article" />
+      <div class="mt-6 flex flex-wrap gap-3 text-sm text-zinc-400">
+        {data.tags.map(tag => <span>#{tag}</span>)}
       </div>
-
-      <AffiliateBox {lang} category={data.category} query={data.affiliateQuery} />
-
       {/* Modern Accordion FAQ */}
       {data.faq.length > 0 && (
-        <section class="mt-10 border-t border-zinc-800 pt-8">
+        <section id="rp-faq" class="mt-10 border-t border-zinc-800 pt-8">
           <h2 class="mb-5 text-2xl font-black uppercase tracking-tight text-white">{t.faq ?? ui.quickFaq}</h2>
           <div class="space-y-3">
             {data.faq.map(({ q, a }, index) => (
@@ -271,9 +257,18 @@ const schema = data && {
         </section>
       )}
 
+      </div>
+      {contents.length > 1 && <aside class="hidden lg:block">
+        <nav class="toc" aria-label={labels[1]}>
+          <p class="eyebrow pb-3">{labels[1]}</p>
+          {contents.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+        </nav>
+      </aside>}
+      </div>
+
       {/* Powiązane poradniki (linkowanie wewnętrzne) */}
       {relatedPosts.length > 0 && (
-        <section class="mt-12 border-t border-zinc-800 pt-8">
+        <section id="rp-related" class="mt-12 border-t border-zinc-800 pt-8">
           <h2 class="mb-5 text-xl font-black uppercase tracking-tight text-white">{ui.related}</h2>
           <div class="grid gap-4 sm:grid-cols-3">
             {relatedPosts.map(rel => {
@@ -308,6 +303,8 @@ const schema = data && {
           </div>
         </section>
       )}
+
+      <AffiliateBox {lang} category={data.category} query={data.affiliateQuery} />
 
       <AdSlot {lang} placement="sticky-mobile" />
     </article>

@@ -8,9 +8,8 @@ lang: "en"
 pubDate: "2026-11-21"
 category: "game"
 updatedDate: "2027-01-01"
+quickAnswer: "If you want a surprise without a long mission chain, try the offshore rescue first. For a night drive, look for a flashing car near Port Gellhorn. In Capri, getting arrested can start a different encounter."
 ---
-
-If you want a surprise without a long mission chain, try the offshore rescue first. For a night drive, look for a flashing car near Port Gellhorn. In Capri, getting arrested can start a different encounter.
 
 ## Jet Ski Dog — listen offshore
 

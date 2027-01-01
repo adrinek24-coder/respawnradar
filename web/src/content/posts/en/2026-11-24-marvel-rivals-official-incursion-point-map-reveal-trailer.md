@@ -8,9 +8,8 @@ lang: "en"
 pubDate: "2026-11-24"
 category: "game"
 updatedDate: "2027-01-01"
+quickAnswer: "Incursion Point is the map. Chrono Annihilation is the 18 vs. 18 mode attached to it in the November 26, 2026 update. That distinction matters when you’re looking through the mode selector."
 ---
-
-**Incursion Point** is the map. **Chrono Annihilation** is the 18 vs. 18 mode attached to it in the November 26, 2026 update. That distinction matters when you’re looking through the mode selector.
 
 ## Why can’t I find Incursion Point?
 

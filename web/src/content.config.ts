@@ -6,6 +6,8 @@ const posts = defineCollection({
   loader: glob({ pattern: '{de,en,pl}/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string().min(1),
+    quickAnswer: z.string().trim().min(1).optional(),
+    route: z.array(z.string().trim().min(1)).min(2).optional(),
     description: z.string().min(1),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

@@ -62,6 +62,9 @@ for post in files:
     path = f"/{post.parent.name}/{slug}/"
     html = (dist / path.strip("/") / "index.html").read_text()
     assert f'href="/{post.parent.name}/about/#adrian"' in html
+    ids = re.findall(r' id="([^"]+)"', html)
+    for anchor in set(re.findall(r'href="#([^"]+)"', html)):
+        assert ids.count(anchor) == 1, (path, anchor)
     scripts = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)
     assert len(scripts) == 1, path
     nodes = {item["@type"]: item for item in json.loads(scripts[0])["@graph"]}

@@ -8,9 +8,8 @@ lang: "en"
 pubDate: "2026-11-20"
 category: "game"
 updatedDate: "2027-01-01"
+quickAnswer: "4 minutes and 18 seconds was PC Gamer’s real-world time for a flight from the southern tip of the archipelago to the northern edge of Leonida in a Mammoth Dodo seaplane."
 ---
-
-**4 minutes and 18 seconds** was PC Gamer’s real-world time for a flight from the southern tip of the archipelago to the northern edge of Leonida in a Mammoth Dodo seaplane.
 
 ## What counts as crossing the map?
 

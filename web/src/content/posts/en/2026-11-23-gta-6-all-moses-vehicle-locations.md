@@ -8,9 +8,8 @@ lang: "en"
 pubDate: "2026-11-23"
 category: "game"
 updatedDate: "2027-01-01"
+quickAnswer: "For the Declasse Vamos, enter 2727 on the garage keypad. For the BF Bandito, follow the moving buggies in the swamp search area. Waiting at the center of the marker can leave you looking at an empty road."
 ---
-
-For the **Declasse Vamos**, enter **2727** on the garage keypad. For the **BF Bandito**, follow the moving buggies in the swamp search area. Waiting at the center of the marker can leave you looking at an empty road.
 
 ## BF Bandito — where to look
 
@@ -24,7 +23,7 @@ The two guides below spell the swamp name differently. Use the search zone in th
 
 PC Gamer places the clue inside the trailer. Look left of the window, above the sleeping man, for a plate on the wall. Both PC Gamer and GamesRadar+ report the same four digits.
 
-Enter the code at the garage. If the car itself is still locked, use the slim jim and follow the door prompt. The keypad only handles the garage.
+> **Car still locked?** Use the slim jim and follow the door prompt. The keypad only handles the garage.
 
 Looking for a car to keep? [Andrew Node’s Thrax](/en/2026-12-08-the-fastest-car-in-gta-6-is-an-easy-steal/) follows a different unlock route.
 

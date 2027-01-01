@@ -8,15 +8,17 @@ lang: "en"
 pubDate: "2026-11-20"
 category: "game"
 updatedDate: "2027-01-01"
+quickAnswer: "Go down the back steps to the outdoor workout area. Look for a gap in the railing between the ladder and the weights. The paintbrush icon at that gap is the repair prompt."
+route: ["Sliding door", "Rear deck", "Outdoor weights", "Railing gap"]
 ---
-
-Go down the **back steps** to the outdoor workout area. Look for a gap in the railing between the ladder and the weights. The paintbrush icon at that gap is the repair prompt.
 
 ## Which side of the house are you on?
 
 1. From inside the house, take the sliding door onto the rear deck.
-2. Walk down until you see the barbecue and exercise equipment. If you see a pile of planks by the front steps, you’re on the opposite side.
+2. Walk down until you see the barbecue and exercise equipment.
 3. Approach the missing section beside the weights and use the interaction shown on screen.
+
+> **No paintbrush icon?** If you see planks by the front steps, you’re on the wrong side. Head to the workout area behind the house.
 
 ## Still missing a repair?
 

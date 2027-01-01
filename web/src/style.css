@@ -104,12 +104,77 @@
     background: rgba(163, 230, 53, 0.06);
   }
 
-  /* Wyróżnienie pierwszego akapitu jako szybkiej ściągawki (TL;DR) */
-  .copy > p:first-of-type {
-    padding: 1rem 1.15rem;
-    border-left: 3px solid #a3e635;
-    border-radius: 0 0.65rem 0.65rem 0;
-    background: rgba(163, 230, 53, 0.07);
-    color: #f8fafc;
+  .guide {
+    overflow-wrap: anywhere;
+  }
+  .guide [id] {
+    scroll-margin-top: 5.5rem;
+  }
+  .reading-grid {
+    @apply grid gap-x-14 lg:grid-cols-[minmax(0,1fr)_17rem];
+  }
+  .answer {
+    @apply rounded-xl border border-lime-400/25 bg-lime-400/5 p-5 text-zinc-100 sm:p-6 sm:text-lg;
+    line-height: 1.65;
+  }
+  .toc {
+    @apply border-l border-zinc-700 pl-5 text-sm font-medium text-zinc-300;
+  }
+  aside .toc {
+    @apply sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto;
+  }
+  .toc a {
+    @apply block border-t border-zinc-800 py-3 hover:text-lime-300;
+  }
+  .route {
+    @apply mt-5 rounded-xl bg-zinc-900 p-4;
+  }
+  .route ol {
+    @apply mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold;
+  }
+  .route li:not(:last-child)::after {
+    content: '→';
+    @apply ml-2 text-lime-400;
+  }
+  .guide .copy {
+    @apply mt-6 text-zinc-300 sm:text-lg sm:leading-8;
+  }
+  .guide .copy h2 {
+    @apply mt-9 text-balance leading-tight tracking-tight sm:text-3xl;
+  }
+  .guide .copy ol {
+    @apply list-none space-y-4 ps-0;
+    counter-reset: step;
+  }
+  .guide .copy ol > li {
+    @apply relative ps-11;
+    counter-increment: step;
+  }
+  .guide .copy ol > li::before {
+    content: counter(step);
+    @apply absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-lime-400/10 text-sm font-bold text-lime-300;
+  }
+  .guide .copy blockquote {
+    @apply rounded-r-lg border-l-2 border-amber-400 bg-amber-400/5 p-4 text-base leading-7 text-zinc-200;
+  }
+  .guide .copy blockquote strong { @apply text-amber-300; }
+  .guide .copy h2:is(#sources,#quellen,#źródła) {
+    @apply border-t border-zinc-800 pt-6 text-xl;
+  }
+  .guide .copy h2:is(#sources,#quellen,#źródła) + ul {
+    @apply space-y-2 text-sm;
+  }
+  .guide .copy table {
+    @apply w-full leading-6;
+    display: table;
+    table-layout: fixed;
+  }
+  @media (max-width: 640px) {
+    .guide .copy :is(td,th) { @apply p-2; }
+    .guide .copy table:has(tr > :nth-child(3)) {
+      display: block;
+      table-layout: auto;
+      overflow-wrap: normal;
+    }
   }
 }
