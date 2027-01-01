@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import GtaDirectory from '../../components/GtaDirectory.astro';
 import Base from '../../layouts/Base.astro';
 import { languages, text, type Lang } from '../../i18n';
 import { topics, topicOf, label, size } from '../../archive';
@@ -21,6 +22,7 @@ export async function getStaticPaths() {
       return Array.from({length: count}, (_, i) => ({
         params: { lang, archive: route(i+1).slice(0,-1) },
         props: {
+          directory: lang === "en" && path === "topics/gta-6/" && i === 0 ? list : undefined,
           name, items: list.slice(i*size, (i+1)*size), page: i+1,
           links: Array.from({length: count}, (_, j) => `/${lang}/${route(j+1)}`),
         },
@@ -29,12 +31,13 @@ export async function getStaticPaths() {
   });
 }
 const lang = Astro.params.lang as Lang;
-const {name, items, page, links} = Astro.props;
-const heading = `${name} · ${page} / ${links.length}`;
+const {directory, name, items, page, links} = Astro.props;
+const heading = directory ? "GTA 6 guides, missions and secrets" : `${name} · ${page} / ${links.length}`;
 ---
-<Base {lang} title={`${heading} | RespawnPing`} description={`${heading} — ${items[0].data.title}`}>
+<Base {lang} title={`${heading} | RespawnPing`} description={directory ? "Search GTA 6 guides for missions, collectibles, vehicles and hidden encounters across Leonida." : `${heading} — ${items[0].data.title}`}>
   <a class="text-lime-400" href={`/${lang}/`}>← RespawnPing</a>
   <h1 class="my-6 text-3xl font-bold">{heading}</h1>
+  {directory && <GtaDirectory posts={directory} />}
   {items.map(post => <article class="border-t border-zinc-800 py-5">
     <h2 class="text-xl font-bold hover:text-lime-400"><a href={`/${post.id}/`}>{post.data.title}</a></h2>
     <p class="mt-2 text-zinc-400">{post.data.description}</p>

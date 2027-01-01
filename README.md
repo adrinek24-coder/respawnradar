@@ -51,3 +51,11 @@ Copy `web/.env.example` to `web/.env` for local site settings. Add public build 
 Eligible feeds are PlayStation Blog, Xbox Wire, PlatinumGames, Factorio and Stardew Valley. Require matching HTTPS article origins and paths, a publication timestamp (Atom update time for Factorio when publication is absent) within 14 days and at least 100 words. The bot uses up to 4,800 characters per source. It may return no draft. The source cap is one per publisher per run.
 
 Each candidate uses at most two logical Gemini calls (draft and separate evidence review, 2,048 output tokens each). Unsupported numbers fail before review. The reviewer must supply verbatim evidence for each field or body line. Code checks quote presence and numbers, while the model evaluates meaning. GTA VI drafts additionally require the live Rockstar launch announcement. It establishes console availability only. This is not independent confirmation of gameplay, image rights or a second editorial opinion. Check quotes in context, dates and platform before approval. A changed source format or unavailable site can prevent drafts. Never publish the JSON evidence file.
+
+## Release checks for seo-recovery
+
+1. Keep production on main until approved. Stop any legacy Docker publisher and leave the scheduled workflow disabled. The replacement workflow is manual only.
+2. Build from web with Node 24, SITE_URL=https://respawnping.com and output dist. Check the real contact mailbox and publisher details in src/legal.ts before release.
+3. Run python ../bot/check_site.py after the build. The existing sitemap-index.xml points to separate en, pl and de maps. Keep the existing Search Console index submission.
+4. On the Pages preview, check / redirects to /en/ with HTTP 301, check /en/topics/gta-6/ search and the five updated links on /en/. Ensure preview hosts are not indexable.
+5. After release, verify canonical HTTPS URLs and the www redirect on production. Check robots.txt, sitemap-index.xml and each child map. Inspect the five updated URLs in Search Console before requesting indexing. Compare crawl requests, indexed status and impressions after 14 and 28 days.

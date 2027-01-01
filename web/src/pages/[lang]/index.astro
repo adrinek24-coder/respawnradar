@@ -22,6 +22,10 @@ const getFallback = (data: { videoId?: string }) =>
   data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/hqdefault.jpg` : '';
 
 const [heroMain, heroSide1, heroSide2, ...feedPosts] = posts.slice(0, size);
+const picked = lang === 'en'
+  ? ['fix-the-railing', 'incursion-point', 'all-moses-vehicle', 'fly-across-it', '99-incredible']
+      .flatMap(key => posts.filter(post => post.id.includes(key) && post.data.updatedDate))
+  : [];
 const heroSides = [heroSide1, heroSide2].filter(Boolean);
 
 const ui = {
@@ -37,8 +41,9 @@ const catBadge = {
 };
 ---
 
-<Base {lang} title={`RespawnPing | ${t.headline}`} description={t.intro} {alternates}>
+<Base {lang} title={lang === 'en' ? 'RespawnPing | GTA 6 guides and gaming news' : `RespawnPing | ${t.headline}`} description={lang === 'en' ? 'Browse GTA 6 missions, vehicle locations and secrets alongside guides and updates for other games.' : t.intro} {alternates}>
   {/* Editorial Magazine Bento Hero (3 Latest Stories) */}
+  {lang === 'en' && posts.some(p => topicOf(p) === 'gta-6') && <a href="/en/topics/gta-6/" class="mb-4 flex justify-between rounded-lg bg-lime-400 px-4 py-3 font-bold text-black hover:text-black hover:bg-lime-300">Search GTA 6 guides <span aria-hidden="true">→</span></a>}
   {heroMain && (
     <section class="grid gap-3 lg:grid-cols-12">
       {/* Main Lead Story (Left - 8 cols) */}
@@ -123,6 +128,19 @@ const catBadge = {
           );
         })}
       </div>
+    </section>
+  )}
+
+  {picked.length > 0 && (
+    <section class="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/60 p-5">
+      <h2 class="eyebrow mb-2">Updated guides</h2>
+      <ul class="divide-y divide-zinc-800">
+        {picked.map(post => (
+          <li><a class="flex justify-between gap-3 py-3 font-semibold" href={`/${post.id}/`}>
+            {post.data.title}<span aria-hidden="true" class="text-lime-400">→</span>
+          </a></li>
+        ))}
+      </ul>
     </section>
   )}
 

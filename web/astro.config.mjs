@@ -11,6 +11,9 @@ export default defineConfig({
     sitemap({
       // Translation pairs are declared in HTML only.
       filter: url => new URL(url).pathname !== "/",
+      chunks: Object.fromEntries(["en", "pl", "de"].map(lang => [
+        lang, item => new URL(item.url).pathname.startsWith(`/${lang}/`) ? item : undefined,
+      ])),
     }),
   ],
 });
