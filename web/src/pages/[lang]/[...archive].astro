@@ -7,7 +7,7 @@ import { topics, topicOf, label, size } from '../../archive';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
-  return languages.flatMap(lang => {
+  const rows = languages.flatMap(lang => {
     const local = posts.filter(p => p.data.lang === lang).sort((a,b) => +b.data.pubDate - +a.data.pubDate);
     const groups = [
       { path: '', name: text[lang].latest, list: local },
@@ -29,12 +29,22 @@ export async function getStaticPaths() {
       })).filter(row => row.params.archive);
     });
   });
+  const routes = new Set(rows.map(({ params }) => `${params.lang}/${params.archive}`));
+  return rows.map(({ params, props }) => ({
+    params,
+    props: {
+      ...props,
+      alternates: Object.fromEntries(languages
+        .filter(code => routes.has(`${code}/${params.archive}`))
+        .map(code => [code, `/${code}/${params.archive}/`])),
+    },
+  }));
 }
 const lang = Astro.params.lang as Lang;
-const {directory, name, items, page, links} = Astro.props;
-const heading = directory ? "GTA 6 guides, missions and secrets" : `${name} · ${page} / ${links.length}`;
+const {alternates, directory, name, items, page, links} = Astro.props;
+const heading = directory ? "GTA 6 guides, missions and secrets" : `${name} · ${{ en: 'Page', pl: 'Strona', de: 'Seite' }[lang]} ${page} / ${links.length}`;
 ---
-<Base {lang} title={`${heading} | RespawnPing`} description={directory ? "Search GTA 6 guides for missions, collectibles, vehicles and hidden encounters across Leonida." : `${heading} — ${items[0].data.title}`}>
+<Base {lang} {alternates} title={`${heading} | RespawnPing`} description={directory ? "Search GTA 6 guides for missions, collectibles, vehicles and hidden encounters across Leonida." : `${heading} — ${items[0].data.title}`}>
   <a class="text-lime-400" href={`/${lang}/`}>← RespawnPing</a>
   <h1 class="my-6 text-3xl font-bold">{heading}</h1>
   {directory && <GtaDirectory posts={directory} />}

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { size, topics, topicOf, label } from '../../archive';
+import Cover from '../../components/Cover.astro';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { languages, text, type Lang } from '../../i18n';
@@ -49,11 +50,9 @@ const catBadge = {
       {/* Main Lead Story (Left - 8 cols) */}
       <article class="group relative min-h-[340px] overflow-hidden rounded-xl bg-zinc-900 sm:min-h-[440px] lg:col-span-8">
         {getThumb(heroMain.data) ? (
-          <img
+          <Cover
             src={getThumb(heroMain.data)}
-            data-fallback={getFallback(heroMain.data)}
-            onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-            onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
+            fallback={getFallback(heroMain.data)}
             alt={heroMain.data.title}
             fetchpriority="high"
             class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -89,16 +88,12 @@ const catBadge = {
       {/* Secondary Stacked Stories (Right - 4 cols) */}
       <div class="grid gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
         {heroSides.map(post => {
-          const thumb = getThumb(post.data);
-          const fallback = getFallback(post.data);
+          const thumb = getFallback(post.data) || post.data.image;
           return (
             <article class="group relative min-h-[205px] overflow-hidden rounded-xl bg-zinc-900">
               {thumb ? (
-                <img
+                <Cover
                   src={thumb}
-                  data-fallback={fallback}
-                  onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-                  onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
                   alt={post.data.title}
                   class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
@@ -165,8 +160,7 @@ const catBadge = {
 
     <div class="divide-y divide-zinc-800/80">
       {feedPosts.map(({ id, data }) => {
-        const thumb = getThumb(data);
-        const fallback = getFallback(data);
+        const thumb = getFallback(data) || data.image;
         return (
           <article
             data-category={data.category}
@@ -175,11 +169,8 @@ const catBadge = {
             {/* Left Thumbnail */}
             <div class="relative aspect-video overflow-hidden rounded-lg bg-zinc-900 sm:col-span-4">
               {thumb ? (
-                <img
+                <Cover
                   src={thumb}
-                  data-fallback={fallback}
-                  onerror="if(this.dataset.fallback && this.src !== this.dataset.fallback){this.src = this.dataset.fallback;}"
-                  onload="if(this.naturalWidth === 120 && this.dataset.fallback){this.src = this.dataset.fallback;}"
                   alt={data.title}
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"

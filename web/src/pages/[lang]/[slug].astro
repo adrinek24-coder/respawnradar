@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { topicOf, label, related } from '../../archive';
+import Cover from '../../components/Cover.astro';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import AffiliateBox from '../../components/AffiliateBox.astro';
@@ -224,7 +225,7 @@ const schema = data && {
       ) : (
         coverImage && (
           <figure class="mb-8 overflow-hidden rounded-xl bg-zinc-900">
-            <img
+            <Cover
               src={coverImage}
               alt={data.title}
               fetchpriority="high"
@@ -283,7 +284,7 @@ const schema = data && {
                 <article class="group relative flex flex-col overflow-hidden rounded-xl border border-zinc-800/90 bg-zinc-900/50 transition-all hover:border-lime-400/50">
                   <div class="aspect-video w-full overflow-hidden bg-zinc-950">
                     {relThumb && (
-                      <img
+                      <Cover
                         src={relThumb}
                         alt={rel.data.title}
                         loading="lazy"

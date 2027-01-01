@@ -1,5 +1,6 @@
 """Check static output after building Astro."""
 from pathlib import Path
+import json
 import re
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -22,15 +23,22 @@ assert languages == {"en", "pl", "de"}
 pages = {urlsplit(url).path: url for url in urls}
 assert pages and len(pages) == len(urls) and "/" not in pages
 assert "/ /en/ 301" in (dist / "_redirects").read_text()
+# Cloudflare Pages falls back to the root redirect for missing URLs without this file.
+error_page = (dist / "404.html").read_text()
+assert 'content="noindex"' in error_page and 'http-equiv="refresh"' not in error_page
+assert (dist / 'favicon.svg').is_file()
 graph = {}
 translations = {}
 for path, url in pages.items():
     html = (dist / path.strip("/") / "index.html").read_text()
     assert re.findall('<link rel="canonical" href="([^"]+)"', html) == [url], path
     assert 'name="robots" content="noindex' not in html, path
+    assert len(re.findall(r'<h1\b', html)) == 1, path
     pairs = re.findall('hreflang="([^"]+)" href="([^"]+)"', html)
     assert len(dict(pairs)) == len(pairs), path
     translations[url] = dict(pairs)
+    if '/topics/' in path or '/page/' in path:
+        assert translations[url].get(path.split('/')[1]) == url, path
     if path.endswith('/about/'):
         assert 'id="adrian"' in html
     graph[path] = set(re.findall(r'<a\s[^>]*?href="(/[^"#?]*)(?:[?#][^"]*)?"', html))
@@ -54,6 +62,17 @@ for post in files:
     path = f"/{post.parent.name}/{slug}/"
     html = (dist / path.strip("/") / "index.html").read_text()
     assert f'href="/{post.parent.name}/about/#adrian"' in html
+    scripts = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)
+    assert len(scripts) == 1, path
+    nodes = {item["@type"]: item for item in json.loads(scripts[0])["@graph"]}
+    article = nodes["Article"]
+    assert article["mainEntityOfPage"] == pages[path] and article["inLanguage"] == post.parent.name, path
+    assert article["dateModified"] >= article["datePublished"], path
+    assert article["author"]["url"] == pages[f"/{post.parent.name}/about/"] + "#adrian", path
+    crumbs = nodes["BreadcrumbList"]["itemListElement"]
+    assert crumbs[-1]["item"] == pages[path], path
+    for i, crumb in enumerate(crumbs, 1):
+        assert crumb["position"] == i and crumb["item"] in translations, path
     expected = {p.parent.name for p in posts.glob(f"*/{slug}.md")}
     assert translations[pages[path]].keys() - {"x-default"} == expected, path
 print(f"{len(pages)} reachable canonical pages, {len(files)} posts")
