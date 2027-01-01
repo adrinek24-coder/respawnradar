@@ -1,4 +1,5 @@
 ---
+import { activities, tracker } from '../../activities';
 import GuideChecklist from '../../components/GuideChecklist.astro';
 import { getCollection, render } from 'astro:content';
 import { topicOf, label, related } from '../../archive';
@@ -31,6 +32,7 @@ const { post, page } = Astro.props;
 const rendered = post ? await render(post) : undefined;
 const Content = rendered?.Content;
 const data = post?.data;
+const activity = activities.find(a => a.id === post?.id);
 const slug = Astro.params.slug;
 
 const coverImage = data?.videoId
@@ -188,7 +190,8 @@ const schema = data && {
             {contents.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
           </nav>
         </details>}
-        {data.checklist && <GuideChecklist {...data.checklist} />}
+        {activity && <a class="my-4 block font-bold text-lime-300" href={tracker + '#' + activity.key}>Track this in the GTA 6 checklist →</a>}
+        {data.checklist && <GuideChecklist group={activity?.key} {...data.checklist} />}
         {data.route && <figure class="route">
           <figcaption class="eyebrow">{labels[2]}</figcaption>
           <ol>{data.route.map(point => <li>{point}</li>)}</ol>

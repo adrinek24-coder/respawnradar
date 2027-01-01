@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { activities, tracker } from '../../activities';
+
+const posts = await getCollection('posts');
+const groups = activities.map(a => {
+  const post = posts.find(p => p.id === a.id);
+  if (!post) throw new Error('Missing guide ' + a.id);
+  const items = post.data.checklist?.items ?? a.steps;
+  if (!items.length || new Set(items).size !== items.length) throw new Error(a.key);
+  return {...a, items};
+});
+---
+<Base lang="en" alternates={{en:tracker}} title="GTA 6 checklist – repairs, Reynolds scans, codes & hats | RespawnPing"
+  description="Track five GTA 6 activities across 20 steps. Save progress on your device, reveal safe and garage codes when needed and share a link to each checklist.">
+  <gta-tracker class="mx-auto block max-w-5xl">
+    <a class="text-sm text-slate-300" href="/en/topics/gta-6/">← GTA 6 guides</a>
+    <div class="mt-4 grid items-center gap-5 rounded-2xl border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 p-5 sm:grid-cols-[1fr_auto] sm:p-8">
+      <div>
+        <p class="eyebrow">Field guide &nbsp; / &nbsp; 05 activities</p>
+        <h1 class="my-3 text-4xl font-black tracking-tight sm:text-5xl">GTA 6 checklist</h1>
+        <p class="max-w-xl text-slate-300">Pick up where you left off. Tick each step as you play. Safe and garage codes stay hidden until you choose to reveal them.</p>
+      </div>
+      <div hidden id="meter" class="text-center">
+        <output class="text-3xl font-black tabular-nums text-lime-300"></output>
+        <p class="text-xs font-bold uppercase tracking-widest">Steps done</p>
+      </div>
+    </div>
+    <div hidden id="tools">
+      <div class="my-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+        <label class="flex cursor-pointer items-center gap-2 py-3 font-semibold"><input type="checkbox" class="size-5 accent-lime-400" /> Hide completed steps</label>
+        <span class="text-slate-400" id="storage"></span>
+        <button class="py-3 underline sm:ml-auto" id="reset">Reset all</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to save progress and filter tasks.</noscript>
+    <nav aria-label="Jump to activity" class="mb-5 flex flex-wrap gap-2">
+      {groups.map(g => <a class="rounded-full border border-slate-700 px-3 py-2 text-sm" href={'#'+g.key}>{g.title}</a>)}
+    </nav>
+    <div class="grid items-start gap-4 md:grid-cols-2">
+      {groups.map((g,i) => (
+        <section id={g.key} class="scroll-mt-24 rounded-2xl border border-slate-700 bg-slate-900 p-4 target:border-lime-400 sm:p-6">
+          <div class="flex items-center justify-between">
+            <span class="eyebrow">Activity 0{i+1}</span>
+            <span class="count text-sm font-bold text-lime-300"></span>
+          </div>
+          <h2 class="my-2 text-2xl font-bold tracking-tight">{g.title}</h2>
+          <progress hidden aria-label={g.title} value="0" max={g.items.length} class="mb-3 h-1 w-full"></progress>
+          {g.items.map(item => (
+            <label class="flex cursor-pointer items-start gap-3 border-t border-slate-800 py-3">
+              <input type="checkbox" autocomplete="off" data-task={g.key+'/'+item} class="mt-0.5 size-5 shrink-0 accent-lime-400"/>
+              <span>{item}</span>
+            </label>
+          ))}
+          <p hidden class="complete py-3 font-semibold text-lime-300">All steps complete ✓</p>
+          {g.code && <details class="my-2 rounded-lg bg-slate-800 px-4 py-3">
+            <summary class="cursor-pointer font-semibold">Show code</summary>
+            <p class="mt-2 font-mono text-2xl tracking-widest text-lime-300">{g.code}</p>
+          </details>}
+          <div class="mt-2 flex flex-wrap justify-between gap-2 text-sm font-semibold">
+            <a class="py-3 text-lime-300" href={'/'+g.id+'/'}>Guide &amp; sources ↗</a>
+            <button hidden class="py-3 text-slate-300 hover:text-white" aria-live="polite">Copy link</button>
+          </div>
+        </section>
+      ))}
+      <aside class="p-5 text-sm leading-6 text-slate-300">
+        <h2 class="mb-2 text-lg font-bold text-white">Using this checklist</h2>
+        <p>The counter covers these five activities only. Mark steps manually as you play. The house and Reynolds guides share your checkmarks in this browser.</p>
+        <p class="mt-3">Copy a link to send someone straight to one activity. Your progress stays private. Clearing site data removes it.</p>
+        <p class="mt-3">Based on the sources linked in each guide. <a class="underline" href="/en/contact/">Report a correction</a></p>
+      </aside>
+    </div>
+  </gta-tracker>
+</Base>
+<style>
+  #meter {background: radial-gradient(closest-side, #0f172a 91%, transparent 92%), conic-gradient(#bef264 var(--done,0%),#334155 0); width:9rem; aspect-ratio:1; border-radius:50%; align-content:center; justify-self:center}
+  progress {appearance:none; background:#334155; border:none; border-radius:1rem; overflow:hidden}
+  progress::-webkit-progress-bar {background:#334155}
+  progress::-webkit-progress-value {background:#bef264}
+  progress::-moz-progress-bar {background:#bef264}
+  input[data-task]:checked + span {color:#94a3b8; text-decoration:line-through}
+  button {cursor:pointer}
+  [hidden] {display:none}
+  @media(max-width:639px){#meter {aspect-ratio:auto; width:100%; border-radius:0; background:linear-gradient(to right,#bef264 var(--done,0%),#334155 0) bottom/100% 4px no-repeat; padding-bottom:.6rem; text-align:left} #meter p {display:inline; margin-left:.5rem}}
+</style>
+<script>
+  import { bindProgress } from '../../progress';
+  class Tracker extends HTMLElement {
+    binding?: ReturnType<typeof bindProgress>;
+    disconnectedCallback() { this.binding?.disconnect(); }
+    connectedCallback() {
+      const meter = this.querySelector<HTMLElement>('#meter')!;
+      const filter = this.querySelector<HTMLInputElement>('#tools input')!;
+      const sections = [...this.querySelectorAll('section')];
+      const total = this.querySelectorAll('[data-task]').length;
+      const update = () => {
+        let done = 0;
+        for (const section of sections) {
+          const inputs = section.querySelectorAll<HTMLInputElement>('[data-task]');
+          const n = section.querySelectorAll('input:checked').length;
+          done += n;
+          for (const input of inputs) input.closest('label')!.hidden = filter.checked && input.checked;
+          section.querySelector<HTMLElement>('.complete')!.hidden = n !== inputs.length;
+          section.querySelector('.count')!.textContent = n + ' / ' + inputs.length;
+          const bar = section.querySelector('progress')!;
+          bar.hidden = false;
+          bar.value = n;
+        }
+        meter.querySelector('output')!.value = done + ' / ' + total;
+        meter.style.setProperty('--done', 100 * done / total + '%');
+      };
+      this.binding = bindProgress(this, this.querySelector<HTMLElement>('#storage')!, update);
+      filter.onchange = update;
+      this.querySelector<HTMLButtonElement>('#reset')!.onclick = () => {
+        if (confirm('Clear all five activities in this browser, including the two guide checklists?')) this.binding?.reset();
+      };
+      for (const section of sections) {
+        const button = section.querySelector('button')!;
+        button.hidden = false;
+        button.onclick = async () => {
+          const url = location.origin + location.pathname + '#' + section.id;
+          try {
+            await navigator.clipboard.writeText(url);
+            button.textContent = 'Copied ✓';
+            setTimeout(() => button.textContent = 'Copy link', 2000);
+          } catch { prompt('Copy this activity link', url); }
+        };
+      }
+      meter.hidden = this.querySelector<HTMLElement>('#tools')!.hidden = false;
+    }
+  }
+  if (!customElements.get('gta-tracker')) customElements.define('gta-tracker',Tracker);
+</script>

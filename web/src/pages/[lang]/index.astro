@@ -37,6 +37,7 @@ const catBadge = {
         {topic === 'gta-6' && lang === 'en' ? 'Search GTA 6 guides →' : label(lang, topic)}
       </a>
     )}
+    {lang === "en" && <a class="py-2 text-lime-300" href="/en/gta-6-checklist/">GTA 6 checklist →</a>}
   </nav>
   <h1 class="sr-only">RespawnPing · {t.headline}</h1>
   {featured.length > 0 && (

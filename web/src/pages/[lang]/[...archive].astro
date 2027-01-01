@@ -47,6 +47,7 @@ const heading = directory ? "GTA 6 guides, missions and secrets" : `${name} · $
 <Base {lang} {alternates} title={`${heading} | RespawnPing`} description={directory ? "Search GTA 6 guides for missions, collectibles, vehicles and hidden encounters across Leonida." : `${heading} — ${items[0].data.title}`}>
   <a class="text-lime-400" href={`/${lang}/`}>← RespawnPing</a>
   <h1 class="my-6 text-3xl font-bold">{heading}</h1>
+  {directory && <a class="mb-5 inline-block font-bold text-lime-300" href="/en/gta-6-checklist/">Track 20 steps in the GTA 6 checklist →</a>}
   {directory && <GtaDirectory posts={directory} />}
   {items.map(post => <article class="border-t border-zinc-800 py-5">
     <h2 class="text-xl font-bold hover:text-lime-400"><a href={`/${post.id}/`}>{post.data.title}</a></h2>

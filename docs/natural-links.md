@@ -11,7 +11,7 @@
 | [Kingpin Bowling](https://respawnping.com/en/2026-11-22-gta-6-how-to-get-the-kingpin-bowling-safe-code/) i [Apple Farm](https://respawnping.com/en/2026-12-22-what-is-the-gta-6-apple-farm-garage-code-to-get-the-declasse-applesauce-bobcat/) | Redaktorzy tabel kodów i twórcy filmów o zagadkach | Sposób odczytania wskazówki i miejsce jej znalezienia dla graczy unikających gotowych odpowiedzi. |
 | [Auto Drive](https://respawnping.com/en/2026-11-28-if-you-re-not-using-auto-drive-and-cinematic-camera-in-gta-6-you-re-missing-out-on-some-of-the-best/) i [silnik po wyjściu](https://respawnping.com/en/2026-11-21-keep-your-car-running-in-gta-6-when-you-exit-the-car-just-double-tap-triangle-y-gta6-car-ign/) | Twórcy poradników sterowania | Dwie krótkie tabele PS5 i Xbox. Pomagają odróżnić zmianę kamery od włączenia jazdy. |
 
-Najpierw promuj checklisty. Działają bez konta, a stan jest tymczasowy. Nie przedstawiaj wyników jako własnych testów w grze. Nie proponuj zakończonych turniejów ani szybko starzejących się kodów jako stałych zasobów.
+Najpierw promuj [tracker GTA 6](https://respawnping.com/en/gta-6-checklist/). Dla twórców filmów o naprawach wybierz fragment `#repairs`, dla autorów map `#reynolds`. Pozostałe sekcje mają adresy z końcówką `#kingpin`, `#orchard` i `#hats`. Postęp zapisuje się lokalnie w przeglądarce. Nie przedstawiaj wyników jako własnych testów w grze. Nie proponuj zakończonych turniejów ani szybko starzejących się kodów jako stałych zasobów.
 
 ## Gdzie szukać pierwszych odbiorców
 

@@ -95,4 +95,20 @@ for post in files:
         assert crumb["position"] == i and crumb["item"] in translations, path
     expected = {p.parent.name for p in posts.glob(f"*/{slug}.md")}
     assert translations[pages[path]].keys() - {"x-default"} == expected, path
+# Shared steps must have identical storage keys on the guide and the tracker.
+tracker = "/en/gta-6-checklist/"
+assert tracker in graph["/en/"] and tracker in graph["/en/topics/gta-6/"]
+tool = (dist / tracker.strip("/") / "index.html").read_text()
+tasks = re.findall(r'data-task="([^"]+)"', tool)
+assert len(tasks) == len(set(tasks)) == 20
+for key in {task.split("/")[0] for task in tasks}:
+    assert f'id="{key}"' in tool
+    guides = [p for p in graph[tracker] if f'href="{tracker}#{key}"' in
+              (dist / p.strip("/") / "index.html").read_text()]
+    assert len(guides) == 1, key
+    if key in {"repairs", "reynolds"}:
+        guide = (dist / guides[0].strip("/") / "index.html").read_text()
+        assert re.findall(r'data-task="([^"]+)"', guide) == [
+            t for t in tasks if t.startswith(key + "/")
+        ], key
 print(f"{len(pages)} reachable canonical pages, {len(files)} posts")

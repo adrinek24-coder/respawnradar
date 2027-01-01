@@ -1,6 +1,6 @@
 ---
-interface Props { title: string; items: string[] }
-const { title, items } = Astro.props;
+interface Props { group?: string; title: string; items: string[] }
+const { group, title, items } = Astro.props;
 ---
 <guide-checklist id="checklist" class="my-6 block rounded-xl border border-zinc-700 bg-zinc-900 p-5">
   <div class="paper-only">RespawnPing · GTA 6</div>
@@ -9,7 +9,7 @@ const { title, items } = Astro.props;
       <legend class="mb-3 text-xl font-bold">{title}</legend>
       {items.map(item => (
         <label class="flex cursor-pointer items-start gap-3 border-t border-zinc-800 py-3">
-          <input type="checkbox" class="mt-0.5 size-5 shrink-0 accent-lime-400" />
+          <input data-task={group && group + "/" + item} type="checkbox" class="mt-0.5 size-5 shrink-0 accent-lime-400" />
           <span>{item}</span>
         </label>
       ))}
@@ -24,7 +24,10 @@ const { title, items } = Astro.props;
   <div class="paper-only">Full guide · {new URL(Astro.url.pathname, Astro.site).href}</div>
 </guide-checklist>
 <script>
+  import { bindProgress } from '../progress';
   if (!customElements.get('guide-checklist')) customElements.define('guide-checklist', class extends HTMLElement {
+    binding?: ReturnType<typeof bindProgress>;
+    disconnectedCallback() { this.binding?.disconnect(); }
     connectedCallback() {
       const form = this.querySelector('form')!;
       const print = form.querySelector<HTMLButtonElement>('button[type=button]')!;
@@ -33,6 +36,14 @@ const { title, items } = Astro.props;
       };
       print.hidden = false;
       print.onclick = () => window.print();
+      if (form.querySelector('[data-task]')) {
+        this.binding = bindProgress(form, form.querySelector('p')!, update);
+        form.onreset = e => {
+          e.preventDefault();
+          if (confirm('Clear this checklist in this browser?')) this.binding?.reset();
+        };
+        return;
+      }
       form.onchange = update;
       form.onreset = () => setTimeout(update, 0);
       update();

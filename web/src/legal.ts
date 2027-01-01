@@ -64,6 +64,7 @@ export const legal: Record<Lang, Record<string, LegalPage>> = {
         `2. Hosting & Server Logs (Cloudflare)\nThis site is hosted on Cloudflare Pages. Technical access data (IP address, browser type, request timestamp) is processed automatically to maintain security, prevent DDoS attacks, and ensure reliable delivery (Art. 6(1)(f) GDPR – legitimate interest).`,
         `3. Embedded YouTube Videos\nSelected guides include embedded YouTube videos in privacy-enhanced mode (youtube-nocookie.com). Data is transmitted to Google Ireland Ltd. only when you actively play a video.`,
         `4. Affiliate Links & Advertising\n${SITE_NAME} includes affiliate links to gaming retailers and advertising slots. Clicking an affiliate link may set a partner cookie to attribute commissions at no extra cost to you.`,
+        `Checklist progress\nWhen you tick a GTA 6 task, the checklist stores that selection locally in your browser until you untick it, reset the checklist or clear site data. The checklist does not send your selections to our servers or include them in shared links.`,
         `5. Your Rights\nUnder the GDPR, you have the right to request access, rectification, erasure, or restriction of your personal data, as well as the right to lodge a complaint with a supervisory authority.`,
       ],
     },
