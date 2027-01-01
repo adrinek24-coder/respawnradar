@@ -1,4 +1,5 @@
 ---
+import GuideChecklist from '../../components/GuideChecklist.astro';
 import { getCollection, render } from 'astro:content';
 import { topicOf, label, related } from '../../archive';
 import Cover from '../../components/Cover.astro';
@@ -98,6 +99,7 @@ const labels = {
 }[lang];
 const sections = rendered?.headings.filter(h => h.depth === 2) ?? [];
 const contents = [
+  ...(data?.checklist ? [{slug: "checklist", text: data.checklist.title}] : []),
   ...sections,
   ...(data?.faq.length ? [{slug: 'rp-faq', text: ui.quickFaq}] : []),
   ...(relatedPosts.length ? [{slug: 'rp-related', text: ui.related}] : []),
@@ -186,6 +188,7 @@ const schema = data && {
             {contents.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
           </nav>
         </details>}
+        {data.checklist && <GuideChecklist {...data.checklist} />}
         {data.route && <figure class="route">
           <figcaption class="eyebrow">{labels[2]}</figcaption>
           <ol>{data.route.map(point => <li>{point}</li>)}</ol>

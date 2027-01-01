@@ -1,0 +1,54 @@
+---
+interface Props { title: string; items: string[] }
+const { title, items } = Astro.props;
+---
+<guide-checklist id="checklist" class="my-6 block rounded-xl border border-zinc-700 bg-zinc-900 p-5">
+  <div class="paper-only">RespawnPing · GTA 6</div>
+  <form>
+    <fieldset>
+      <legend class="mb-3 text-xl font-bold">{title}</legend>
+      {items.map(item => (
+        <label class="flex cursor-pointer items-start gap-3 border-t border-zinc-800 py-3">
+          <input type="checkbox" class="mt-0.5 size-5 shrink-0 accent-lime-400" />
+          <span>{item}</span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="mt-2 flex flex-wrap items-center gap-4 text-sm">
+      <output class="font-bold text-lime-300"></output>
+      <button type="reset" class="p-2 underline">Reset</button>
+      <button type="button" hidden class="rounded bg-lime-400 px-3 py-2 font-bold text-black">Print checklist</button>
+    </div>
+    <p class="mt-2 text-sm text-zinc-400">Progress is temporary. Print or save as PDF to keep a copy.</p>
+  </form>
+  <div class="paper-only">Full guide · {new URL(Astro.url.pathname, Astro.site).href}</div>
+</guide-checklist>
+<script>
+  if (!customElements.get('guide-checklist')) customElements.define('guide-checklist', class extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const print = form.querySelector<HTMLButtonElement>('button[type=button]')!;
+      const update = () => {
+        form.querySelector('output')!.value = `${form.querySelectorAll('input:checked').length} / ${form.querySelectorAll('input').length} done`;
+      };
+      print.hidden = false;
+      print.onclick = () => window.print();
+      form.onchange = update;
+      form.onreset = () => setTimeout(update, 0);
+      update();
+    }
+  });
+</script>
+<style>
+  input:checked + span { text-decoration: line-through; color: #a1a1aa; }
+  .paper-only {display:none}
+  @media print {
+    .paper-only {display:block; font-size:10pt; margin-block:1rem; overflow-wrap:anywhere}
+    :global(body:has(guide-checklist) *:not(:has(guide-checklist), guide-checklist, guide-checklist *)) { display: none !important; }
+    :global(body:has(guide-checklist)), :global(body:has(guide-checklist) main), :global(body:has(guide-checklist) .reading-grid) {
+      display: block; background: white; color: black;
+    }
+    guide-checklist, guide-checklist * { background: white; color: black !important; border-color: #aaa; }
+    button, p { display: none; }
+  }
+</style>

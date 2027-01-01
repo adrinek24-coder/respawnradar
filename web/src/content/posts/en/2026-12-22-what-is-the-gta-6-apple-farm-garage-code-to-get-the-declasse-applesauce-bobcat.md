@@ -1,33 +1,35 @@
 ---
-title: "GTA 6 Apple Farm Garage Code: How to Get the Declasse Applesauce Bobcat"
-description: "Find the secret garage code at Farmer Scrumpy's Red Apple Orchard in GTA 6 and unlock the rare Declasse Applesauce Bobcat pickup truck."
-tags: ["GTA 6", "Apple Farm Garage Code", "Declasse Applesauce Bobcat", "Red Apple Orchard", "GTA 6 Guides"]
-affiliateQuery: "Grand Theft Auto VI Xbox Series X"
-faq: [{"q": "Where is the Apple Farm located in GTA 6?", "a": "Farmer Scrumpy's Red Apple Orchard is situated in the rural countryside north of the main city area."}, {"q": "What is the garage code combination?", "a": "You must inspect a specific magazine located in the loft of the main barn to read your randomized code."}, {"q": "What vehicle do you get as a reward?", "a": "Completing this puzzle rewards you with the unique Declasse Applesauce Bobcat."}]
+title: "GTA 6 Apple Farm garage code — 360782 and the magazine clue"
+description: "Find the orchard garage near Port Gellhorn, read the six digits on the loft clue and scan the Declasse Applesauce Bobcat."
+quickAnswer: "Enter 360782 on the keypad to the right of the shutter at Farmer Scrumpy’s Red Apple Orchard. The combination is issue 36, month 07 and year 82."
+tags: ["GTA 6", "Apple Farm", "Garage code"]
+faq: [{"q": "Do I have to get the combination from the owner?", "a": "The documented clue is in the barn loft. You can read the magazine without relying on the conversation at the house."}]
 lang: "en"
 pubDate: "2026-12-22"
 category: "game"
-image: "https://cdn.mos.cms.futurecdn.net/y6x3K8dRdJxdpDXUL5bWJf-1920-80.jpg"
+updatedDate: "2027-01-01"
 ---
 
-To find the Apple Farm garage code in GTA 6, head to Farmer Scrumpy's Red Apple Orchard, climb up to the loft inside the main red barn, and examine the farming magazine resting on the workbench. Reading the page reveals the numeric combination needed to open the locked garage across the yard and claim your new ride.
+## Find the correct garage
 
-## Step-by-Step Walkthrough for the Apple Farm Code
+From Port Gellhorn, head northeast toward Manifest Canyon. Look for the orchard’s oversized apple on a pickup. Follow the road around the right side of the main red barn. The garage is attached to a house.
 
-- Travel to Farmer Scrumpy's Red Apple Orchard located in the northern rural district.
-- Locate the largest red barn on the property and enter through the ground floor doors.
-- Climb the wooden ladder leading up to the second-story loft area.
-- Interact with the farming magazine on the wooden table to reveal the combination digits.
-- Walk over to the padlocked garage structure on the edge of the orchard.
-- Enter the numbers on the keypad, open the doors, and drive away in the Declasse Applesauce Bobcat.
+## How to solve the clue yourself
 
-| Step | Location / Action | Details |
-| --- | --- | --- |
-| 1 | Red Apple Orchard | Rural farm in northern map sector |
-| 2 | Barn Loft | Check the workbench for the magazine |
-| 3 | Garage Keypad | Input the code from the reading material |
-| 4 | Reward Vehicle | Declasse Applesauce Bobcat unlocked |
+1. Go behind the shop barn and climb the tractor onto the awning.
+2. Go through the open shutters into the loft. Find the magazine on the barrel.
+3. Read the issue number and date on its cover. Convert each part to two digits.
 
-Pro Tip: Holster your weapons before entering the farm yard to avoid triggering hostile NPC reactions from the local farm workers while you search for the magazine.
+| Cover detail | Enter |
+| --- | --- |
+| Issue 36 | 36 |
+| July | 07 |
+| 1982 | 82 |
 
-Source: [GamesRadar](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-apple-farm-garage-code-orchard/>)
+Back at the shutter, enter the three pairs without spaces. If you have only five digits, check the zero before the seven. Once inside, scan the Declasse Applesauce Bobcat for the Retro section of Standout.
+
+For a four-digit lock with a wall-map clue, see [Kingpin Bowling](/en/2026-11-22-gta-6-how-to-get-the-kingpin-bowling-safe-code/).
+
+## Sources
+
+- [GamesRadar+ — orchard garage, magazine and vehicle](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-apple-farm-garage-code-orchard/>)
