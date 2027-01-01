@@ -1,38 +1,32 @@
 ---
-title: "Physical Media Sales Surge: Vinyl, CDs, and Discs Make a Massive Comeback"
-description: "Physical media sales for vinyl, CDs, and movie discs are higher than they have been in years, putting pressure on digital-only gaming futures."
-tags: ["Physical Media", "Vinyl", "Blu-ray", "Sony", "Gaming Industry"]
-affiliateQuery: "Sony PS5 Disc Console"
-faq: [{"q": "Are physical media sales actually increasing?", "a": "Yes, market data confirms consistent growth for vinyl records, music CDs, and movie discs, even as some tech companies try to push consumers toward digital-only ecosystems."}, {"q": "Why are gamers upset with Sony over physical media?", "a": "Gamers frequently criticize hardware manufacturers like Sony for phasing out built-in disc drives in newer console revisions and favoring digital storefronts."}]
+title: "Are physical games making a comeback? How to read Nintendo’s sales figures"
+description: "Nintendo reported 3.94 million packaged copies of one Switch 2 release. Here is why that figure cannot establish a market-wide shift back to physical games."
+quickAnswer: "Physical editions still sell millions of copies, but Nintendo’s figures do not establish a broader comeback. The digital share of its platform software sales rose from 53.5% to 54.6% in the year ended March 2026."
+tags: ["Nintendo Switch 2", "Physical games", "Game sales"]
+faq: [{"q": "Does digital revenue equal the number of games downloaded?", "a": "No. Revenue includes different prices and products, including subscriptions. A unit comparison needs sales counts for the same editions."}]
 lang: "en"
 pubDate: "2026-12-22"
-category: "deals"
-image: "https://i.ytimg.com/vi/yu8ZgOXIbBQ/hqdefault.jpg"
-videoId: "yu8ZgOXIbBQ"
+category: "game"
+updatedDate: "2027-01-01"
 ---
 
-Physical media is experiencing an impressive resurgence across entertainment sectors, highlighting a growing friction between consumer desires and corporate digital strategies. Recent market figures reveal that sales for vinyl records, music CDs, and film discs are higher than they have been in years. This consumer demand for tangible ownership puts major tech companies and gaming giants like Sony under intense scrutiny for actively pushing players toward all-digital consoles and storefronts. While executives point toward convenience, gamers and collectors increasingly fight to protect physical preservation and ownership rights.
+## What the two figures measure
 
-## Key Factors Driving the Physical Media Boom
+| Nintendo figure | What it counts |
+| --- | --- |
+| 3.94 million | Packaged copies of Pokémon Legends: Z-A – Nintendo Switch 2 Edition for the fiscal year ended March 31, 2026 |
+| 407.6 billion yen | Digital sales on Nintendo’s dedicated video game platforms over that fiscal year |
+| 54.6% | Digital share of platform software sales by value, up 1.1 percentage points year over year |
 
-- True Ownership: Owning a physical disc or record means you possess the media independently of server status or store closures.
-- Resale and Trading: Unlike digital purchases, physical games and movies can be traded, lent to friends, or resold on the secondary market.
-- Audio and Visual Quality: Physical formats like 4K UHD Blu-ray and vinyl offer uncompressed fidelity that streaming services often fail to match.
-- Industry Backlash: Sony's move toward modular disc drives for newer console models has intensified debates around game preservation.
+The first figure counts units of one edition. The other two describe revenue across a broader range of products. Nintendo includes downloadable games, add-on content and Nintendo Switch Online in its digital measure. Subtracting 54.6% from 100% cannot tell you the percentage of players who bought a boxed copy of Pokémon.
 
-## Market Breakdown of Physical Formats
+## Why the platform label matters
 
-| Format Type | Market Performance | Collector Appeal |
-| --- | --- | --- |
-| Vinyl Records | Dominating physical music | High demand for deluxe box sets |
-| Audio CDs | Steady resurgence | Valued by audiophiles for uncompressed audio |
-| Film Discs (Blu-ray/4K) | Growing against streaming | Preferred for highest bitrate video and sound |
-| Game Discs | Contested by publishers | Crucial for offline preservation and ownership |
+Nintendo counted downloadable copies of this Switch 2 Edition in its Nintendo Switch software total. Dividing the packaged figure by the Switch 2 software total would therefore miss the corresponding downloads.
 
-## Pro Tips for Physical Media Collectors
+To test a comeback, compare boxed units for the same market, platforms and time window across years. Separate changes in release schedules from changes in format preference. Our earlier article used trends in music and film to make a claim about games. We withdraw that inference.
 
-- Always double-check new game releases to ensure the disc actually contains the full game rather than a mandatory day-one download voucher.
-- Secure console models with native disc drives or official modular attachments before older stock completely disappears.
-- Inspect secondhand physical items carefully for disc scratches or case damage to maintain long-term collection value.
+## Sources
 
-Source: [YouTube IGN](<https://www.youtube.com/watch?v=yu8ZgOXIbBQ>)
+- [Nintendo — financial results for the fiscal year ended March 2026, software unit reporting (PDF)](https://www.nintendo.co.jp/ir/pdf/2026/260508e.pdf)
+- [Nintendo — financial results presentation, Digital Sales and footnotes (PDF)](https://www.nintendo.co.jp/ir/pdf/2026/260508_4e.pdf)

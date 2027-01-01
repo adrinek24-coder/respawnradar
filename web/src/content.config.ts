@@ -14,7 +14,7 @@ const posts = defineCollection({
     lang: z.enum(['de', 'en', 'pl']),
     category: z.enum(['game', 'hardware', 'deals']),
     tags: z.array(z.string().min(1)).min(1),
-    affiliateQuery: z.string().min(1),
+    affiliateQuery: z.string().min(1).optional(),
     faq: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) })).min(1),
     image: z.string().url().optional(),
     videoId: z.string().min(5).max(20).optional(),

@@ -304,7 +304,7 @@ const schema = data && {
         </section>
       )}
 
-      <AffiliateBox {lang} category={data.category} query={data.affiliateQuery} />
+      {data.affiliateQuery && <AffiliateBox {lang} category={data.category} query={data.affiliateQuery} />}
 
       <AdSlot {lang} placement="sticky-mobile" />
     </article>

@@ -50,6 +50,8 @@ Copy `web/.env.example` to `web/.env` for local site settings. Add public build 
 
 Eligible feeds are PlayStation Blog, Xbox Wire, PlatinumGames, Factorio and Stardew Valley. Require matching HTTPS article origins and paths, a publication timestamp (Atom update time for Factorio when publication is absent) within 14 days and at least 100 words. The bot uses up to 4,800 characters per source. It may return no draft. The source cap is one per publisher per run.
 
+Before generation the publisher page must respond with HTML without redirects. Its heading must match the feed title, any canonical must agree, and at least 70% of the distinct six-word sequences from the excerpt must occur in page text (minimum 30 sequences). The draft must share subject terms with the source and quoted support is checked against the live text as well as the excerpt. Selected allegation and rumor terms block automated drafting. These checks can reject legitimate stories or miss misleading claims. Manual review remains required.
+
 Each candidate uses at most two logical Gemini calls (draft and separate evidence review, 2,048 output tokens each). Unsupported numbers fail before review. The reviewer must supply verbatim evidence for each field or body line. Code checks quote presence and numbers, while the model evaluates meaning. GTA VI drafts additionally require the live Rockstar launch announcement. It establishes console availability only. This is not independent confirmation of gameplay, image rights or a second editorial opinion. Check quotes in context, dates and platform before approval. A changed source format or unavailable site can prevent drafts. Never publish the JSON evidence file.
 
 ## Release checks for seo-recovery

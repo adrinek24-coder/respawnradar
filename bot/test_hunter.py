@@ -24,14 +24,55 @@ class ReviewTests(unittest.TestCase):
             replace(self.topic, slug="different"),
         ]), [self.topic])
 
-    def test_review_only(self):
+    @patch("hunter.httpx.get")
+    def test_publisher_page(self, get):
+        body = " ".join(f"Section {i} covers controller options" for i in range(30))
+        topic = replace(self.topic, title="Sable controller options", summary=body)
+        def matches(markup, status=200):
+            get.return_value = hunter.httpx.Response(status, text=markup,
+                headers={"Content-Type": "text/html; charset=utf-8"},
+                request=hunter.httpx.Request("GET", topic.url))
+            return hunter.checked_page(topic)
+
+        page = f"<h1>Sable controller options</h1><p>{body}</p>"
+        self.assertEqual(matches(page), (topic.title, body))
+        self.assertIsNone(matches(page, 302))
+        self.assertIsNone(matches(page.replace("Sable", "Proton VPN")))
+        self.assertIsNone(matches(page.replace(body, "Different controller guide " * 100)))
+        self.assertIsNone(matches('<link rel="canonical" href="/other/">' + page))
+        self.assertIsNone(matches(f"<h1>{topic.title}</h1><aside><p>{body}</p></aside>"))
+        get.side_effect = hunter.httpx.TimeoutException("timeout")
+        self.assertIsNone(hunter.checked_page(topic))
+
+    def test_wrong_product_and_allegations(self):
+        article = hunter.Article(title="SteelSeries headset Black Friday deals",
+            description="Price check", tags=["Hardware"], affiliateQuery="SteelSeries",
+            faq=[{"q":"Question", "a":"Answer"}], body="SteelSeries headset. " * 20)
+        vpn = replace(self.topic, title="Black Friday deals on Proton VPN",
+                      summary="Black Friday gaming deals. " * 30)
+        self.assertFalse(hunter.same_subject(vpn, article))
+        headset = replace(vpn, title=article.title)
+        self.assertTrue(hunter.same_subject(headset, article))
+        self.assertFalse(hunter.same_subject(headset, article.model_copy(update={"body":"Proton VPN " * 25})))
+        self.assertFalse(hunter.same_subject(headset, article.model_copy(update={"description":"Developer arrested"})))
+
+    @patch("hunter.checked_page", return_value=None)
+    def test_page_rejected_before_generation(self, check):
+        client = Mock()
+        with patch.object(hunter, "fetch_topics", return_value=[self.topic]):
+            hunter.run(client, "test", 1)
+        check.assert_called_once()
+        client.models.generate_content.assert_not_called()
+
+    @patch("hunter.checked_page", return_value=("Example", "Example evidence. " * 22))
+    def test_review_only(self, check):
         client = Mock()
         response = client.models.generate_content.return_value
         response.text = '{"category":"game","en":null}'
         with patch.object(hunter, "fetch_topics", return_value=[self.topic]):
             hunter.run(client, "test", 1)
             self.assertFalse(list(hunter.DRAFTS.glob("*.md")))
-            article = hunter.Article(title="Title", description="Details", tags=["Test"],
+            article = hunter.Article(title="Example", description="Details", tags=["Test"],
                 affiliateQuery="Example", faq=[{"q":"Question", "a":"Answer"}], body="Example. " * 30)
             client.models.generate_content.side_effect = [
                 Mock(text=hunter.Edition(category="game", en=article).model_dump_json()),
@@ -57,26 +98,29 @@ class ReviewTests(unittest.TestCase):
             self.assertFalse(hunter.trusted("Xbox Wire", url))
 
     def test_missing_fabricated_and_numeric_evidence(self):
-        article = hunter.Article(title="Reward", description="Details", tags=["Test"],
+        article = hunter.Article(title="Example", description="Details", tags=["Test"],
             affiliateQuery="Example", faq=[{"q":"Question", "a":"Answer"}], body="Example. " * 30)
         client = Mock()
         for quotes in [[], [["False quote"]] * 6]:
             client.models.generate_content.return_value.text = hunter.Verdict(
                 supported=True, evidence=quotes).model_dump_json()
-            self.assertIsNone(hunter.verify(client, "test", self.topic, article))
+            self.assertIsNone(hunter.verify(client, "test", self.topic, article, self.topic.summary))
 
-        article.title = "Reward $100"
-        self.assertIsNone(hunter.verify(client, "test", self.topic, article))
-        self.assertEqual(client.models.generate_content.call_count, 2)
+        client.models.generate_content.return_value.text = hunter.Verdict(
+            supported=True, evidence=[["Example evidence"]] * 6).model_dump_json()
+        self.assertIsNone(hunter.verify(client, "test", self.topic, article, "Different live article"))
+        article.title = "Example $100"
+        self.assertIsNone(hunter.verify(client, "test", self.topic, article, self.topic.summary))
+        self.assertEqual(client.models.generate_content.call_count, 3)
 
     @patch("hunter.httpx.get")
     def test_launch_conflict(self, get):
-        self.topic = replace(self.topic, title="GTA 6")
+        self.topic = replace(self.topic, title="GTA 6", summary="GTA 6 unreleased " * 22)
         get.return_value.text = '<meta property="og:description" content="Grand Theft Auto VI is now available worldwide">'
-        article = hunter.Article(title="GTA 6 is unreleased", description="Details", tags=["Test"],
-            affiliateQuery="Example", faq=[{"q":"Question", "a":"Answer"}], body="Example. " * 30)
+        article = hunter.Article(title="GTA 6 unreleased", description="Details", tags=["Test"],
+            affiliateQuery="Example", faq=[{"q":"Question", "a":"Answer"}], body="GTA 6. " * 30)
         client = Mock()
-        self.assertIsNone(hunter.verify(client, "test", self.topic, article))
+        self.assertIsNone(hunter.verify(client, "test", self.topic, article, self.topic.summary))
         get.assert_called_once()
         client.models.generate_content.assert_not_called()
 
