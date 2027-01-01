@@ -1,29 +1,26 @@
 ---
-title: "GTA 6 Fastest Car Location: Where to Find and Steal Supercars"
-description: "Find out where to locate the fastest supercars in GTA 6 and how to steal them easily. Practical guide to top speeds and vehicle spawns."
-tags: ["GTA 6", "fastest car GTA 6", "supercar locations", "GTA 6 vehicle guide"]
-affiliateQuery: "Grand Theft Auto VI Xbox Series X"
-faq: [{"q": "Are vehicle top speeds confirmed for GTA 6?", "a": "Full stats are not yet verified as the game has not been released, but trailer breakdowns give a solid preview."}, {"q": "Can you store stolen supercars in your safehouse?", "a": "Yes, standard garage mechanics from previous Rockstar titles are expected to return."}]
+title: "Fastest car in GTA 6 — how to get Andrew Node’s Truffade Thrax"
+description: "GamesRadar+ ranks Andrew Node’s modified Thrax ahead of the standard model. The garage clue comes from scanning ten No Flusher tags."
+tags: ["GTA 6", "Truffade Thrax"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "Which Emerus should I pick for speed?", "a": "GamesRadar+ found little difference between the Honeycomb, Black Widow and Seaspray variants. Pick the one you prefer visually."}]
 lang: "en"
 pubDate: "2026-12-08"
 category: "game"
-image: "https://i.ytimg.com/vi/s9IZhNWVEOw/hqdefault.jpg"
-videoId: "s9IZhNWVEOw"
+updatedDate: "2027-01-01"
 ---
 
-Finding and stealing the fastest car in GTA 6 requires heading straight to the wealthiest districts of Vice City and upscale coastal areas. High-performance supercars typically spawn near luxury hotels, high-end valet parking spots, and wealthy residential zones. Because the game is not officially out yet, exact spawn coordinates rely on meticulous trailer breakdowns and traditional Rockstar world design. When the game launches, patrolling these affluent neighborhoods will yield the best hypercars and sports vehicles without triggering endless police chases.
+GamesRadar+ ranks Andrew Node’s modified Thrax ahead of the standard model. The garage clue comes from scanning ten No Flusher tags.
 
-- Head to upscale beachfront districts and luxury hotels to spot high-tier vehicles.
-- Look out for valet spawn points where rich NPCs leave their expensive rides.
-- Avoid totaling the car during the heist to preserve handling and top speed.
-- Store vehicles in safehouse garages immediately to lock them into your inventory.
+## From the tenth scan to the garage
 
-| Vehicle Class | Expected Spawn Area | Theft Difficulty |
-| --- | --- | --- |
-| Hypercars | Port Vice / Wealthy Estates | High |
-| Street Tuners | Industrial Zone / Suburbs | Low |
-| Classic Sports | Beach Promenade | Medium |
+Use WAiNK to scan the tags. After the tenth scan, check your messages and follow the garage directions. Finding a standard Thrax near Boone Raceway will not give you Node’s modified version.
 
-Pro Tipp: Never try to boost an expensive ride right in front of a police cruiser unless you want an instant four-star wanted level. Wait for a red light or snatch them from unattended parking lots.
+Budget $70,000 if you want to register the modified car as a personal vehicle. Finding it and registering it are separate steps.
 
-Source: [YouTube IGN](<https://www.youtube.com/shorts/s9IZhNWVEOw>)
+> Correction — GTA VI is available on PS5 and Xbox Series X|S. An earlier version incorrectly described it as unreleased.
+
+## Sources
+
+- [GamesRadar+](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-fastest-cars/>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)

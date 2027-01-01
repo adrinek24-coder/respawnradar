@@ -14,7 +14,7 @@ class ReviewTests(unittest.TestCase):
         env = patch.multiple(hunter, DRAFTS=root/'drafts', POSTS=root/'posts', STATE=root/'state')
         env.start()
         self.addCleanup(env.stop)
-        self.topic = hunter.Topic("Example", "Xbox Wire", "https://news.xbox.com/en-us/2026/example/",
+        self.topic = hunter.Topic("Example", "Xbox Wire", "https://news.xbox.com/en-us/2026/12/31/example/",
                                   "gta-6-vehicle-guide", "Example evidence. " * 22)
 
     def test_duplicates_and_thin_input(self):
@@ -79,3 +79,22 @@ class ReviewTests(unittest.TestCase):
         self.assertIsNone(hunter.verify(client, "test", self.topic, article))
         get.assert_called_once()
         client.models.generate_content.assert_not_called()
+
+    def test_publisher_routes(self):
+        import time
+        paths = {
+            "PlatinumGames": "/official-blog/article/14112",
+            "Factorio": "/blog/post/fff-449",
+            "Stardew Valley": "/galaxy-sword-replica-now-available-from-fire-steel/",
+        }
+        now = time.time()
+        for source, path in paths.items():
+            origin = "https://" + hunter.urlsplit(hunter.FEEDS[source][0]).netloc
+            entry = dict(link=origin + path, title="Update", content=[{"value": "Details " * 120}])
+            key = "updated_parsed" if source == "Factorio" else "published_parsed"
+            entry[key] = time.gmtime(now)
+            with self.subTest(source=source):
+                self.assertIsNotNone(hunter.from_entry(source, entry, now))
+                self.assertFalse(hunter.trusted(source, origin + "/comments/test/"))
+                self.assertFalse(hunter.trusted(source, origin + path + "?redirect=other"))
+                self.assertIsNone(hunter.from_entry(source, entry, now + 16*86400))

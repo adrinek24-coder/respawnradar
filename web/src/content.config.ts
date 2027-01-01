@@ -8,6 +8,7 @@ const posts = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1),
     pubDate: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     lang: z.enum(['de', 'en', 'pl']),
     category: z.enum(['game', 'hardware', 'deals']),
     tags: z.array(z.string().min(1)).min(1),

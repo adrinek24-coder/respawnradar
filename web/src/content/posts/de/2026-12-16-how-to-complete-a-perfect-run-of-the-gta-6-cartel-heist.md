@@ -1,39 +1,31 @@
 ---
-title: "GTA 6 Kartell-Raubzug: Stealth-Ablauf, maximale Beute und Fakten-Check"
-description: "Erfahre, wie der Kartell-Raubzug in GTA 6 aufgebaut ist, welche Stealth-Routen die maximale Beute sichern und was an den Leaks zum Ende von Kapitel 3 dran ist."
-tags: ["GTA 6", "Grand Theft Auto VI", "Heist", "Walkthrough", "Rockstar Games", "Gaming Guide"]
-affiliateQuery: "Grand Theft Auto PS5 Xbox Series X"
-faq: [{"q": "Ist der Kartell-Raubzug in GTA 6 bereits final spielbar?", "a": "Nein. GTA 6 ist noch nicht auf dem Markt. Sämtliche Missionsstrukturen und Strategien basieren auf den bekannten Gameplay-Leaks, Branchenberichten und Rockstar-Vorgängersystemen wie Cayo Perico."}, {"q": "Wie holt man in Rockstar-Heists traditionell den Elite-Status?", "a": "Üblicherweise verlangt Rockstar das Abschließen unter einem festen Zeitlimit (meist 15 Minuten), null Tode des Teams, volle Beutetaschen und keinen ausgelösten Alarm vor Erreichen des Tresors."}, {"q": "Lohnt sich die leise oder die laute Vorgehensweise mehr?", "a": "Stealth bringt fast immer mehr Netto-Geld. Bei offenen Gefechten verliert man durch Treffer Beutegeld aus den Taschen, und man verbraucht teure Rüstung sowie Munition."}]
+title: "GTA 6 Cartel Heist — eine volle Minute im Tresorraum"
+description: "Drei frühere Missionen beeinflussen die Zeit im Tresorraum. Der Elf-Minuten-Timer des Überfalls entscheidet das Ergebnis nicht allein."
+tags: ["GTA 6", "Cartel Heist"]
+affiliateQuery: "Grand Theft Auto VI"
+faq: [{"q": "Warum stehen nur etwa 55 Sekunden auf der Uhr?", "a": "Bis die Anzeige erscheint, vergehen einige Sekunden. Rund 55 Sekunden passen zur vollen Minute."}]
 lang: "de"
 pubDate: "2026-12-16"
 category: "game"
 image: "https://cdn.mos.cms.futurecdn.net/YaXqSvqbEtcWx9jFDoBfKo-1920-80.jpg"
+updatedDate: "2027-01-01"
 ---
 
-## Kartell-Raubzug in GTA 6: Stealth-Route und Beutestrategie
+Drei frühere Missionen beeinflussen die Zeit im Tresorraum. Der Elf-Minuten-Timer des Überfalls entscheidet das Ergebnis nicht allein.
 
-Für einen perfekten Run beim Kartell-Raubzug zum Abschluss von Kapitel 3 müssen Spieler zuerst die sekundären Depots leeren, den Haupttresor ohne offenen Alarm knacken und über den Seeweg entkommen. Da GTA 6 noch nicht veröffentlicht wurde, basiert dieser Leitfaden auf den verifizierten Leaks, Missionskonzepten und Rockstars bewährter Heist-Formel aus Cayo Perico. Wer von Beginn an auf maximale Auszahlung spielt, muss die laute Konfrontation zwingend meiden.
+## Vor dem nächsten Versuch
 
-## Schritt-für-Schritt: Optimaler Ablauf der Infiltration
+In Company Property darf keine Waffenkiste verloren gehen. Präpariere in Hidden Charges alle drei Funkmasten und beende in The Missing Link das Verhör von Monty. Dafür brauchst du eventuell einen älteren Spielstand.
 
-- **Infiltrationspunkt wählen:** Nutze die Entwässerungskanäle oder ein unauffälliges Beiboot an den Dockanlagen anstelle des Haupteingangs, um direkte Schusswechsel mit Kartellwachen zu umgehen.
-- **Sicherheitskameras ausschalten:** Schalte die Überwachung im Nebenposten per Schalldämpfer oder Hacking-Minispiel ab, bevor du die Innenhöfe durchquerst.
-- **Sekundäre Beute vor dem Safe mitnehmen:** Fülle die Taschen beider Protagonisten zuerst in den Lagerhäusern (Drogenpakete, Schmuggelgold), bevor der Haupttresor ausgelöst wird, da nach dem Hauptalarm oft neue Wachen spawnen.
-- **Tresor-Mechanik:** Das Knacken des Tresors verlangt Fingerspitzengefühl am Schloss oder das Schmelzen per Schneidbrenner, um Lärmbalken niedrig zu halten.
-- **Fluchtroute Wasserweg:** Ignoriere gepanzerte Straßenfahrzeuge vor dem Anwesen. Der schnellste und sicherste Weg führt über die Klippen direkt ins Wasser zu einem platzierten Fluchtboot.
+Lass den Wachmann den Computer bedienen und warte auf Karims Bestätigung, dass der Zugang zum Keller offen ist. Verhindere die Nutzung des Terminals auf dem Dach. Öffne den Tresor fehlerfrei und achte auf den Signalton.
 
-## Missionsphasen und Heist-Parameter
+GamesRadar+ empfiehlt, zuerst die zehn Geldbündel in der Mitte einzusammeln. Die zehn Millionen Dollar sind die Beute und nicht dein persönlicher Anteil.
 
-| Phase / Element | Vorgehen | Primäres Ziel | Risiko |
-| --- | --- | --- | --- |
-| Infiltration | Unterwasser / Docks | Umgehung der Haupttore | Patrouillenboote |
-| Überwachung | Sicherheitsraum | Kameras deaktivieren | Sichtkegel der Wachhunde |
-| Nebenräume | Lagerhallen an Docks | Taschen mit Gold/Bargeld füllen | Überwachungsmonitore |
-| Haupttresor | Villa-Untergeschoss | Hauptdepot plündern | Lärmalarm beim Aufbrechen |
-| Exfiltration | Klippensprung / Boot | Flucht aus dem Suchradius | Verfolger-Helikopter |
+[GTA 6 — wie rettest du Nicole beim Cartel Heist?](/de/2026-12-13-gta-6-how-to-perform-a-perfect-cartel-heist-how-to-save-nicole-chapter-3/)
 
-## Wichtige Tipps für den perfekten Run
+> Korrektur — GTA VI ist für PS5 und Xbox Series X|S erhältlich. In einer früheren Fassung hieß es irrtümlich, die Veröffentlichung stehe noch bevor.
 
-Lass dich im Innenhof niemals auf Duelle ein: Ein einziger getroffener Treffer auf deinen Charakter reduziert bei Rockstars Rucksacksystem den mitgeführten Bargeldbetrag. Rüste auf allen Waffen Schalldämpfer aus und eliminiere nur Wachen, deren Leichen nicht im Sichtfeld von mobilen Patrouillen liegen. Wer die Alarmglocken bis zum Verlassen des Anwesens stumm hält, spart sich teure Nachladepausen und sichert die volle Bonuszahlung.
+## Quellen
 
-Quelle: [GamesRadar](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-cartel-heist-perfect-run/>)
+- [GamesRadar+](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-cartel-heist-perfect-run/>)
+- [Rockstar Games · GTA VI](<https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available>)

@@ -48,6 +48,6 @@ Copy `web/.env.example` to `web/.env` for local site settings. Add public build 
 
 ## Evidence checks
 
-Only PlayStation Blog and Xbox Wire full-content feeds are eligible. Require matching HTTPS article origins, a publication timestamp within 14 days and at least 100 words. The bot uses up to 4,800 characters per source. It may return no draft. The source cap is one per publisher per run.
+Eligible feeds are PlayStation Blog, Xbox Wire, PlatinumGames, Factorio and Stardew Valley. Require matching HTTPS article origins and paths, a publication timestamp (Atom update time for Factorio when publication is absent) within 14 days and at least 100 words. The bot uses up to 4,800 characters per source. It may return no draft. The source cap is one per publisher per run.
 
 Each candidate uses at most two logical Gemini calls (draft and separate evidence review, 2,048 output tokens each). Unsupported numbers fail before review. The reviewer must supply verbatim evidence for each field or body line. Code checks quote presence and numbers, while the model evaluates meaning. GTA VI drafts additionally require the live Rockstar launch announcement. It establishes console availability only. This is not independent confirmation of gameplay, image rights or a second editorial opinion. Check quotes in context, dates and platform before approval. A changed source format or unavailable site can prevent drafts. Never publish the JSON evidence file.

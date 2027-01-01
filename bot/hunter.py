@@ -30,9 +30,13 @@ STATE = ROOT / "data/published_trends.json"
 DRAFTS = ROOT / "drafts/en"
 
 DEFAULT_MODEL = "gemini-3.8-flash"
+# Exact HTTPS feed origin and permitted article path on the same host.
 FEEDS = {
-    "PlayStation Blog": "https://blog.playstation.com/feed/",
-    "Xbox Wire": "https://news.xbox.com/en-us/feed/",
+    "PlayStation Blog": ("https://blog.playstation.com/feed/", r"/20[0-9]{2}/[0-9]{2}/[0-9]{2}/[\w-]+/?"),
+    "Xbox Wire": ("https://news.xbox.com/en-us/feed/", r"/en-us/20[0-9]{2}/[0-9]{2}/[0-9]{2}/[\w-]+/?"),
+    "PlatinumGames": ("https://www.platinumgames.com/official-blog/feed/", r"/official-blog/article/[0-9]+/?"),
+    "Factorio": ("https://www.factorio.com/blog/rss", r"/blog/post/[\w-]+/?"),
+    "Stardew Valley": ("https://www.stardewvalley.net/feed/", r"/[\w-]+/"),
 }
 LAUNCH = "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
 GTA = re.compile(r"\b(?:gta|grand theft auto)\s*(?:6|vi)\b", re.I)
@@ -104,8 +108,8 @@ def trusted(source: str, url: str) -> bool:
     try:
         link = urlsplit(url)
         return (source in FEEDS and link.scheme == "https"
-                and link.netloc == urlsplit(FEEDS[source]).netloc
-                and link.path.startswith("/en-us/" if source == "Xbox Wire" else "/20")
+                and link.netloc == urlsplit(FEEDS[source][0]).netloc
+                and re.fullmatch(FEEDS[source][1], link.path) is not None
                 and not link.query and not link.fragment)
     except ValueError:
         return False
@@ -115,6 +119,9 @@ def from_entry(source: str, item: dict, now: float) -> Topic | None:
     title = " ".join(item.get("title", "").split())[:300]
     url = item.get("link", "")
     stamp = item.get("published_parsed")
+    updated_only = not stamp and source == "Factorio"
+    if updated_only:
+        stamp = item.get("updated_parsed")
     if not stamp or not trusted(source, url) or not slugify(title) or EXCLUDE_NEWS.search(title):
         return None
     age = now - calendar.timegm(stamp)
@@ -127,7 +134,7 @@ def from_entry(source: str, item: dict, now: float) -> Topic | None:
         return None
     excerpt = clean[:4800].rsplit(" ", 1)[0] if len(clean) > 4800 else clean
     date = time.strftime("%Y-%m-%d", stamp)
-    return Topic(title, source, url, slugify(title), f"Published {date}. {excerpt}",
+    return Topic(title, source, url, slugify(title), f"{'Updated' if updated_only else 'Published'} {date}. {excerpt}",
                  is_guide=bool(GUIDE_PRIORITY.search(title)), is_gta6=bool(GTA.search(title)))
 
 
@@ -152,7 +159,7 @@ def select_balanced(topics: list[Topic], limit: int, max_per_source: int = 1) ->
 def fetch_topics() -> list[Topic]:
     topics = []
     with httpx.Client(timeout=15, follow_redirects=False, headers={"User-Agent": "RespawnPingBot/4.0 (+https://respawnping.com)"}) as client:
-        for source, url in FEEDS.items():
+        for source, (url, _) in FEEDS.items():
             try:
                 response = client.get(url)
                 response.raise_for_status()

@@ -124,7 +124,7 @@ const schema = data && {
       description: data.description,
       ...(coverImage ? { image: [coverImage] } : {}),
       datePublished: data.pubDate.toISOString(),
-      dateModified: data.pubDate.toISOString(),
+      dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
       inLanguage: lang,
       mainEntityOfPage: url,
       author: { '@type': 'Person', name: 'Adrian' },
@@ -188,6 +188,9 @@ const schema = data && {
           <time class="text-zinc-400" datetime={data.pubDate.toISOString()}>
             {data.pubDate.toLocaleDateString(lang, { dateStyle: 'long', timeZone: 'UTC' })}
           </time>
+          {data.updatedDate && <time class="text-lime-400" datetime={data.updatedDate.toISOString()}>
+            {{en: "Updated", pl: "Aktualizacja", de: "Aktualisiert"}[lang]} {data.updatedDate.toLocaleDateString(lang, { dateStyle: "long", timeZone: "UTC" })}
+          </time>}
           <span class="text-zinc-600">&bull;</span>
           <span class="text-lime-400">{readTime} {ui.readMin}</span>
         </div>
