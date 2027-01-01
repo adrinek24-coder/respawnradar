@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { topicOf } from '../archive';
+interface Props { post: CollectionEntry<'posts'>; lead?: boolean }
+const { post, lead = false } = Astro.props;
+const { data, id } = post;
+const src = data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/hqdefault.jpg` : data.image;
+const motifs = [
+  [/gundam|achievement|ranked/, 'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'],
+  [/weapons|cops|combat/, 'M12 1v6m0 10v6M1 12h6m10 0h6M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0'],
+  [/secret|details|discover/, 'M2 12Q12 -3 22 12Q12 27 2 12M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0'],
+  [/jason|lucia/, 'M12 21L3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z'],
+  [/scooter|mouse|performance/, 'M14 2L4 14h7l-1 8 10-12h-7z'],
+] as const;
+const icon = motifs.find(([test]) => test.test(id))?.[1] ??
+  'M4 7Q5 4 12 6Q19 4 20 7L22 17Q21 21 16 15H8Q3 21 2 17ZM6 10h4M8 8v4M15 11h.2M18 9h.2';
+const tones = ['#bef264','#67e8f9','#fda4af','#c4b5fd','#fcd34d'];
+const tone = tones[Array.from(id.slice(14)).reduce((n,c) => n+c.charCodeAt(0),0) % tones.length];
+const tag = data.tags.find(t => t.length < 24 && !/^(gta ?6|grand theft auto vi)$/i.test(t)) ?? data.tags[0];
+---
+<div class="art" style={`--tone:${tone}`} aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d={icon}/></svg>
+  <span>{topicOf(post) === 'gta-6' && tag !== data.tags[0] ? 'GTA 6 · ' : ''}{tag}</span>
+  {src && <img src={src} alt="" loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : 'auto'}
+    onerror="this.remove()" onload="if(this.naturalWidth <= 120) this.remove()" />}
+</div>
+<style>
+  .art {
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:7%; color:var(--tone); container-type:inline-size;
+    background:repeating-linear-gradient(130deg,transparent 0 16px,#ffffff08 16px 17px),
+      radial-gradient(ellipse at 30% 0%,color-mix(in srgb,var(--tone) 28%,#101016),#101016 85%);
+  }
+  svg {height:35%;width:auto}
+  span {max-width:90%;font-size:clamp(.65rem,5cqw,1.3rem);font-weight:800;text-align:center;line-height:1.15;overflow-wrap:anywhere}
+  img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  :global(article:hover) img {transform:scale(1.035)}
+  :global(.feature) .art {justify-content:flex-start;padding-top:5%}
+  :global(.feature) span {display:none}
+</style>

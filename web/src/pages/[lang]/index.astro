@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import { size, topics, topicOf, label } from '../../archive';
-import Cover from '../../components/Cover.astro';
+import StoryArt from '../../components/StoryArt.astro';
+import { homeStories } from '../../home';
 import Base from '../../layouts/Base.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { languages, text, type Lang } from '../../i18n';
@@ -16,25 +17,12 @@ const posts = (await getCollection('posts', ({ data }) => data.lang === lang))
   .sort((a, b) => +b.data.pubDate - +a.data.pubDate);
 const alternates: Record<Lang, string> = { de: '/de/', en: '/en/', pl: '/pl/' };
 
-const getThumb = (data: { image?: string; videoId?: string }) =>
-  data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/maxresdefault.jpg` : data.image;
-
-const getFallback = (data: { videoId?: string }) =>
-  data.videoId ? `https://i.ytimg.com/vi/${data.videoId}/hqdefault.jpg` : '';
-
-const [heroMain, heroSide1, heroSide2, ...feedPosts] = posts.slice(0, size);
 const picked = lang === 'en'
   ? ['fix-the-railing', 'incursion-point', 'all-moses-vehicle', 'fly-across-it', '99-incredible']
       .flatMap(key => posts.filter(post => post.id.includes(key) && post.data.updatedDate))
   : [];
-const heroSides = [heroSide1, heroSide2].filter(Boolean);
-
-const ui = {
-  de: { latest: 'NEUESTE GUIDES', all: 'Alle', video: 'VIDEO' },
-  en: { latest: 'LATEST FEED', all: 'All', video: 'VIDEO' },
-  pl: { latest: 'NAJNOWSZE', all: 'Wszystkie', video: 'WIDEO' },
-}[lang];
-
+const { featured, feed } = homeStories(posts.slice(0, size).filter(post => !picked.includes(post)));
+const videoLabel = lang === 'pl' ? 'WIDEO' : 'VIDEO';
 const catBadge = {
   game: 'bg-lime-400 text-black',
   hardware: 'bg-cyan-400 text-black',
@@ -43,86 +31,30 @@ const catBadge = {
 ---
 
 <Base {lang} title={lang === 'en' ? 'RespawnPing | GTA 6 guides and gaming news' : `RespawnPing | ${t.headline}`} description={lang === 'en' ? 'Browse GTA 6 missions, vehicle locations and secrets alongside guides and updates for other games.' : t.intro} {alternates}>
-  {/* Editorial Magazine Bento Hero (3 Latest Stories) */}
-  {lang === 'en' && posts.some(p => topicOf(p) === 'gta-6') && <a href="/en/topics/gta-6/" class="mb-4 flex justify-between rounded-lg bg-lime-400 px-4 py-3 font-bold text-black hover:text-black hover:bg-lime-300">Search GTA 6 guides <span aria-hidden="true">→</span></a>}
-  {heroMain && (
-    <section class="grid gap-3 lg:grid-cols-12">
-      {/* Main Lead Story (Left - 8 cols) */}
-      <article class="group relative min-h-[340px] overflow-hidden rounded-xl bg-zinc-900 sm:min-h-[440px] lg:col-span-8">
-        {getThumb(heroMain.data) ? (
-          <Cover
-            src={getThumb(heroMain.data)}
-            fallback={getFallback(heroMain.data)}
-            alt={heroMain.data.title}
-            fetchpriority="high"
-            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-        ) : (
-          <div class="absolute inset-0 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black"></div>
-        )}
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent"></div>
-
-        <div class="relative flex h-full flex-col justify-end p-6 sm:p-8">
-          <div class="mb-3 flex items-center gap-2">
-            <span class={`px-2 py-0.5 text-[11px] font-black uppercase tracking-wider ${catBadge[heroMain.data.category]}`}>
-              {t[heroMain.data.category]}
-            </span>
-            {heroMain.data.videoId && (
-              <span class="inline-flex items-center gap-1 bg-red-600 px-2 py-0.5 text-[11px] font-black uppercase tracking-wider text-white">
-                <svg class="h-2.5 w-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
-                {ui.video}
-              </span>
-            )}
+  <nav class="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold">
+    {topics.filter(topic => posts.some(post => topicOf(post) === topic)).map(topic =>
+      <a class={topic === 'gta-6' ? 'rounded-lg bg-lime-400 px-4 py-2 text-black hover:bg-lime-300 hover:text-black' : 'py-2 text-zinc-300'} href={`/${lang}/topics/${topic}/`}>
+        {topic === 'gta-6' && lang === 'en' ? 'Search GTA 6 guides →' : label(lang, topic)}
+      </a>
+    )}
+  </nav>
+  <h1 class="sr-only">RespawnPing · {t.headline}</h1>
+  {featured.length > 0 && (
+    <section class:list={['grid gap-3', featured.length > 1 && 'lg:grid-cols-[2fr_1fr]']}>
+      {featured.map((post,i) => (
+        <article class:list={['feature group relative overflow-hidden rounded-xl bg-zinc-900',
+          i === 0 ? 'min-h-72 lg:row-span-2 lg:min-h-[420px]' : 'min-h-36 lg:min-h-48']}>
+          <StoryArt {post} lead={i === 0}/>
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent"></div>
+          <div class:list={['relative flex h-full flex-col justify-end', i === 0 ? 'p-6 sm:p-8' : 'p-4']}>
+            <span class={`mb-2 w-fit px-2 py-0.5 text-[11px] font-black uppercase tracking-wider ${catBadge[post.data.category]}`}>{label(lang, topicOf(post))}</span>
+            <h2 class:list={['font-black leading-tight text-white group-hover:text-lime-400', i === 0 ? 'text-2xl sm:text-4xl' : 'text-lg']}>
+              <a href={`/${post.id}/`} class="after:absolute after:inset-0">{post.data.title}</a>
+            </h2>
+            {i === 0 && <p class="mt-3 hidden text-sm text-zinc-300 sm:line-clamp-2">{post.data.description}</p>}
           </div>
-          <h1 class="max-w-2xl text-2xl font-black leading-tight tracking-tight text-white transition-colors group-hover:text-lime-400 sm:text-4xl">
-            <a href={`/${heroMain.id}/`} class="after:absolute after:inset-0">
-              {heroMain.data.title}
-            </a>
-          </h1>
-          <p class="mt-2.5 hidden max-w-xl text-sm text-zinc-300 line-clamp-2 sm:block">
-            {heroMain.data.description}
-          </p>
-        </div>
-      </article>
-
-      {/* Secondary Stacked Stories (Right - 4 cols) */}
-      <div class="grid gap-3 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
-        {heroSides.map(post => {
-          const thumb = getFallback(post.data) || post.data.image;
-          return (
-            <article class="group relative min-h-[205px] overflow-hidden rounded-xl bg-zinc-900">
-              {thumb ? (
-                <Cover
-                  src={thumb}
-                  alt={post.data.title}
-                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              ) : (
-                <div class="absolute inset-0 bg-gradient-to-br from-zinc-800 via-zinc-900 to-black"></div>
-              )}
-              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
-
-              <div class="relative flex h-full flex-col justify-end p-5">
-                <div class="mb-2 flex items-center gap-2">
-                  <span class={`px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${catBadge[post.data.category]}`}>
-                    {t[post.data.category]}
-                  </span>
-                  {post.data.videoId && (
-                    <span class="inline-flex items-center justify-center bg-red-600 px-1.5 py-1 text-white" aria-label={ui.video}>
-                      <svg class="h-2.5 w-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
-                    </span>
-                  )}
-                </div>
-                <h2 class="text-lg font-extrabold leading-snug text-white transition-colors group-hover:text-lime-400 line-clamp-2">
-                  <a href={`/${post.id}/`} class="after:absolute after:inset-0">
-                    {post.data.title}
-                  </a>
-                </h2>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+        </article>
+      ))}
     </section>
   )}
 
@@ -139,61 +71,30 @@ const catBadge = {
     </section>
   )}
 
-  <div class="my-8">
-    <AdSlot {lang} placement="top" />
-  </div>
-
-  {/* Clean Editorial Feed */}
+  <AdSlot {lang} placement="top" />
   <section class="mt-10">
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b-2 border-zinc-800 pb-3">
-      <div class="flex items-center gap-3">
-        <span class="h-5 w-1.5 bg-lime-400"></span>
-        <h2 class="text-xl font-black uppercase tracking-tight text-white">{ui.latest}</h2>
-      </div>
-
-      <nav class="flex flex-wrap gap-4 font-bold text-lime-400">
-        {topics.filter(topic => posts.some(post => topicOf(post) === topic)).map(topic =>
-          <a href={`/${lang}/topics/${topic}/`}>{label(lang, topic)}</a>
-        )}
-      </nav>
-    </div>
-
+    <h2 class="border-b-2 border-zinc-800 pb-3 text-xl font-black text-white">{t.latest}</h2>
     <div class="divide-y divide-zinc-800/80">
-      {feedPosts.map(({ id, data }) => {
-        const thumb = getFallback(data) || data.image;
+      {feed.map(([post, ...more]) => {
+        const {id, data} = post;
         return (
-          <article
-            data-category={data.category}
-            class="post-card group relative grid gap-5 py-6 sm:grid-cols-12 sm:items-center"
-          >
-            {/* Left Thumbnail */}
-            <div class="relative aspect-video overflow-hidden rounded-lg bg-zinc-900 sm:col-span-4">
-              {thumb ? (
-                <Cover
-                  src={thumb}
-                  alt={data.title}
-                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              ) : (
-                <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950">
-                  <span class="text-xs font-black uppercase tracking-widest text-zinc-600">RespawnPing</span>
-                </div>
-              )}
+          <article class="group relative grid gap-4 py-5 sm:grid-cols-[28%_1fr] sm:items-center">
+            <div class="relative aspect-video overflow-hidden rounded-lg bg-zinc-900">
+              <StoryArt {post}/>
               {data.videoId && (
                 <span class="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded bg-black/80 px-2 py-0.5 text-[10px] font-black text-lime-400 backdrop-blur-sm">
                   <svg class="h-2.5 w-2.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
-                  {ui.video}
+                  {videoLabel}
                 </span>
               )}
             </div>
 
             {/* Right Editorial Text */}
-            <div class="sm:col-span-8">
+            <div class="min-w-0">
               <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider">
                 <span class="text-lime-400">{t[data.category]}</span>
                 <span class="text-zinc-600">/</span>
-                <time class="text-zinc-500" datetime={data.pubDate.toISOString()}>
+                <time class="text-zinc-400" datetime={data.pubDate.toISOString()}>
                   {data.pubDate.toLocaleDateString(lang, { dateStyle: 'medium', timeZone: 'UTC' })}
                 </time>
               </div>
@@ -208,11 +109,11 @@ const catBadge = {
                 {data.description}
               </p>
 
-              <div class="mt-3 flex flex-wrap gap-2">
-                {data.tags.slice(0, 3).map(tag => (
-                  <span class="text-[11px] font-semibold text-zinc-500">#{tag}</span>
-                ))}
-              </div>
+              {more.map(other => (
+                <a class="relative z-10 mt-3 block border-t border-zinc-800 pt-3 font-semibold text-lime-300 hover:underline" href={`/${other.id}/`}>
+                  → {other.data.title}
+                </a>
+              ))}
             </div>
           </article>
         );
@@ -220,5 +121,5 @@ const catBadge = {
     </div>
   </section>
 
-  {posts.length > size && <a class="block py-6 font-bold text-lime-400" rel="next" href={`/${lang}/page/2/`}>{ui.latest} · 2 →</a>}
+  {posts.length > size && <a class="block py-6 font-bold text-lime-400" rel="next" href={`/${lang}/page/2/`}>{t.latest} · 2 →</a>}
 </Base>

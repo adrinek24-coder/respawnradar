@@ -39,6 +39,10 @@ for path, url in pages.items():
     translations[url] = dict(pairs)
     if '/topics/' in path or '/page/' in path:
         assert translations[url].get(path.split('/')[1]) == url, path
+    if path in ('/en/', '/pl/', '/de/'):
+        links = re.findall(r'<a\s[^>]*href="(/[^"]+/\d{4}-\d{2}-\d{2}-[^"]+/)"', html)
+        assert links and len(links) == len(set(links)), path
+        assert not re.search(r'<img[^>]+src="/favicon.svg"', html), path
     if path.endswith('/about/'):
         assert 'id="adrian"' in html
     graph[path] = set(re.findall(r'<a\s[^>]*?href="(/[^"#?]*)(?:[?#][^"]*)?"', html))
