@@ -1,36 +1,36 @@
 ---
-title: "GTA 6: 25 Secret Controls and Hidden Mechanics Rockstar Doesn't Tell You"
-description: "Master 25 hidden controls, secret MMA combat moves, vehicle tricks, and advanced parkour combinations for Jason and Lucia in GTA 6."
-tags: ["GTA 6", "Grand Theft Auto VI", "Secret Controls", "Guide", "Tips and Tricks"]
-affiliateQuery: "Grand Theft Auto VI Xbox Series X"
-faq: [{"q": "How do you perform secret MMA moves in GTA 6?", "a": "Hold down the melee attack button while timing the block button precisely to transition into advanced wrestling takedowns and throws."}, {"q": "Can Jason and Lucia drive separate vehicles at the same time?", "a": "Yes, by switching characters during specific free-roam or mission states, you can command the secondary character to drive a separate car alongside you."}]
+title: "GTA 6 controls — PS5 and Xbox shortcuts for driving, aiming and interaction"
+description: "Compare default controller inputs for vehicle doors, the radio, shoulder switching and the Classic layout."
+quickAnswer: "In a vehicle, hold Up on the D-pad to interact. Double-tap Left to toggle the radio. When aiming on foot, press Left once to switch shoulders."
+tags: ["GTA 6", "Controller shortcuts"]
+affiliateQuery: "Controller shortcuts"
+faq: [{"q": "Why does Left change the camera instead of signaling?", "a": "The command depends on context. While aiming it switches shoulder. In a vehicle it can control the indicator."}]
 lang: "en"
 pubDate: "2026-12-27"
 category: "game"
-image: "https://i.ytimg.com/vi/Qkk8ABW_Kj0/hqdefault.jpg"
-videoId: "Qkk8ABW_Kj0"
+updatedDate: "2027-01-01"
 ---
 
-Grand Theft Auto 6 is packed with hidden controls, advanced combat techniques, and secret gameplay mechanics that Rockstar Games never explicitly teaches you in any tutorial. To truly dominate the streets of Leonida, you need to master these secret inputs for both Jason and Lucia.
+## Default shortcuts by situation
 
-## Advanced Combat and Movement Mechanics
-The overhauled engine supports brutal wrestling moves and chained parkour momentum. Use these hidden button prompts to gain an edge during firefights and police chases:
-
-- MMA Clinch: Hold down the melee attack button and push the left stick forward to grab opponents into a wrestling hold.
-- Trick Dives: Press the jump and roll buttons simultaneously while sprinting to hurl yourself through narrow gaps or windows.
-- Chained Parkour: Hold the climb button right as you land a jump to maintain momentum into the next vault.
-- Guard Dog Distraction: Equip a distraction item while sneaking to throw small objects and confuse K9 units.
-- Ghost Ride: Jump out of a moving vehicle at low speed while holding the handbrake to send your empty car rolling forward.
-
-## Secret Controls Reference Table
-| Mechanic | Default Input Combination | Result |
+| Action | PS5 | Xbox |
 | --- | --- | --- |
-| MMA Takedown | Hold [Melee] + [Block] | Instantly slam grounded enemies |
-| Trick Dive | [Sprint] + [Jump] + [Roll] | Spectator-style evasion through gaps |
-| Car Pedestrian Interaction | [Aim] + [Horn] inside vehicle | Shout or interact with pedestrians from inside |
-| Dog Distraction | Equip [Bait] + [Throw] | Temporarily distract police K9s |
+| Open the driver door while seated | Square | X |
+| Leave the engine running on exit | Double-tap Triangle | Double-tap Y |
+| Signal a turn in a vehicle | Left or Right on D-pad | Left or Right on D-pad |
+| Toggle the radio | Double-tap Left | Double-tap Left |
+| Switch shoulder while aiming | Left on D-pad | Left on D-pad |
+| Inspect a sign while stationary | Hold L2 and press R3 | Hold LT and click right stick |
 
-## Pro Tips for Advanced Exploration
-Keep an eye on your stamina bar because heavy weapons will severely limit your parkour chaining speed. Practice these moves in less populated districts before trying them out during intense five-star police wanted levels to avoid accidental screw-ups.
+A single press and a double tap can have different effects. If the indicator comes on instead of the radio, check the timing before changing the layout.
 
-Source: [YouTube IGN](<https://www.youtube.com/watch?v=Qkk8ABW_Kj0>)
+## When the controls feel different
+
+Open Settings from Options or Menu and check whether you use Default or Classic. GamesRadar+ describes clicking the left stick to run on Default, with Cross on PS5 or A on Xbox used for jumping. Check your layout before following a guide recorded with a different preset.
+
+For more detail, see [keeping the engine running](/en/2026-11-21-keep-your-car-running-in-gta-6-when-you-exit-the-car-just-double-tap-triangle-y-gta6-car-ign/), [auto drive](/en/2026-11-28-if-you-re-not-using-auto-drive-and-cinematic-camera-in-gta-6-you-re-missing-out-on-some-of-the-best/) and [the first-person camera fix](/en/2026-11-30-gta-6-players-demand-first-person-mode-after-rockstar-patches-out-glitch-to-access-it/).
+
+## Sources
+
+- [PC Gamer — tested input combinations](<https://www.pcgamer.com/games/grand-theft-auto/15-hidden-gta-6-controls-and-features-you-should-know-about/>)
+- [GamesRadar+ — Classic and Default layouts](<https://www.gamesradar.com/games/grand-theft-auto/gta-6-classic-controls/>)

@@ -22,7 +22,20 @@ for loc in index.iterfind(".//{*}loc"):
 assert languages == {"en", "pl", "de"}
 pages = {urlsplit(url).path: url for url in urls}
 assert pages and len(pages) == len(urls) and "/" not in pages
-assert "/ /en/ 301" in (dist / "_redirects").read_text()
+redirects = {}
+for line in (dist / "_redirects").read_text().splitlines():
+    if not line.strip() or line.lstrip().startswith("#"):
+        continue
+    source, target, status = line.split()
+    assert source not in redirects and status == "301", line
+    assert target in pages and source not in pages, line
+    assert not (dist / source.strip("/") / "index.html").exists() or source == "/", line
+    redirects[source] = target
+assert redirects["/"] == "/en/"
+for source, target in redirects.items():
+    if source.startswith("/en/"):
+        assert target.startswith("/en/") and redirects[source.rstrip("/")] == target, source
+        assert redirects[source.rstrip("/") + "/"] == target, source
 # Cloudflare Pages falls back to the root redirect for missing URLs without this file.
 error_page = (dist / "404.html").read_text()
 assert 'content="noindex"' in error_page and 'http-equiv="refresh"' not in error_page
